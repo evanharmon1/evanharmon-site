@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Releases are cut manually with `task release:patch|minor|major` (never
 automatically on merge).
 
+## [0.3.11](https://github.com/evanharmon1/evanharmon-site/compare/v0.3.10...v0.3.11) (2026-12-02)
+
+
+### Bug Fixes
+
+* **deps:** raise security floors for high-severity advisories ([#192](https://github.com/evanharmon1/evanharmon-site/issues/192)) ([44e9669](https://github.com/evanharmon1/evanharmon-site/commit/44e9669f412d0e9414ea485d1865a0dad4a69b24))
+
 ## [0.3.10](https://github.com/evanharmon1/evanharmon-site/compare/v0.3.9...v0.3.10) (2026-11-16)
 
 
