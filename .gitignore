@@ -15,6 +15,7 @@ Thumbs.db
 # (extensions auto-write machine-specific files into .vscode/). The broad ignore
 # MUST come before the `!` whitelist — later rules win in .gitignore.
 .vscode/*
+!/.vscode/
 !.vscode/settings.json
 !.vscode/extensions.json
 !.vscode/tasks.json
@@ -104,6 +105,9 @@ __pycache__/
 
 # Devcontainer env files (injected locally via 1Password, never committed)
 .devcontainer/**/devcontainer.env
+
+# Devcontainer feature lockfiles are local build artifacts.
+.devcontainer/**/devcontainer-lock.json
 
 #             .env
 #------------------------------------------------------------------------------

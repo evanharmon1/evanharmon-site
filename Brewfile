@@ -1,5 +1,12 @@
 # Brewfile for Evan Harmon Website
 # Install with: task install  (brew bundle --file=Brewfile)
+#
+# Base-OS prerequisite, deliberately not a brew entry: `file(1)`, which
+# scripts/lint-hygiene.sh requires. macOS ships /usr/bin/file and every
+# mainstream Linux distro installs it in the base system, so a brew formula
+# would shadow the system binary to no benefit. CI provisions it explicitly via
+# scripts/ensure-file.sh; if it is somehow absent locally, lint-hygiene.sh says
+# so by name and exits rather than misreporting binaries as text.
 
 # Task runner + git hooks
 brew "go-task"
@@ -23,7 +30,7 @@ brew "gitleaks"
 brew "node"
 brew "pnpm"
 brew "lychee"
-# Python tool runner (Semgrep CE + foreman lint use uv/uvx)
+# Python tool runner (Semgrep CE + the pinned foreman CLI use uv/uvx)
 brew "uv"
 # Repository scripts (status, secret helpers) parse JSON with bare `python3`.
 # lint-hygiene.sh also parses .foreman.toml with bare `python3` + tomllib (>= 3.11).
