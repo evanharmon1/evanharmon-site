@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Releases are cut manually with `task release:patch|minor|major` (never
 automatically on merge).
 
+## [0.3.12](https://github.com/evanharmon1/evanharmon-site/compare/v0.3.11...v0.3.12) (2026-12-07)
+
+
+### Bug Fixes
+
+* sync harmon-devkit skills to v0.77.0 ([#204](https://github.com/evanharmon1/evanharmon-site/issues/204)) ([bb7a2cc](https://github.com/evanharmon1/evanharmon-site/commit/bb7a2ccab0d54b30f3c43942db6c8eb4cddbe557))
+* **template:** apply harmon-init v5.22.4 ([#199](https://github.com/evanharmon1/evanharmon-site/issues/199)) ([678d465](https://github.com/evanharmon1/evanharmon-site/commit/678d465c18f300d75ed8506210a6cd926f9b0e7f)), closes [#198](https://github.com/evanharmon1/evanharmon-site/issues/198)
+
 ## [0.3.11](https://github.com/evanharmon1/evanharmon-site/compare/v0.3.10...v0.3.11) (2026-12-02)
 
 
