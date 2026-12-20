@@ -40,9 +40,7 @@
         "properties": {
           "findings": { "minItems": 1 },
           "collection": {
-            "properties": {
-              "next_action": { "properties": { "kind": { "enum": ["request-judgment", "stop"] } } }
-            }
+            "properties": { "next_action": { "properties": { "kind": { "enum": ["request-judgment", "stop"] } } } }
           }
         }
       }
@@ -123,7 +121,7 @@
             "minLength": 1
           },
           "required": {
-            "description": "Whether this is a required check (gh pr checks --required). A clean verdict demands bucket pass specifically from every required check; a non-required check may additionally be skipping (see checkIntegratorCleanVerdict) — an advisory check that never ran is not what blocks a clean read.",
+            "description": "Whether the check is required. Every required check must pass for a clean verdict. Preserve advisory rows, including skipped checks. Advisory fail and cancel are allowed only alongside passing required checks. Pending always blocks.",
             "type": "boolean"
           }
         }
