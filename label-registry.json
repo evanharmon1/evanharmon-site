@@ -451,7 +451,8 @@
         },
         {
           "value": "cms",
-          "description": "public/decapcms/ \u2014 Decap CMS config and admin"
+          "description": "Browser-based content editor (removed; posts are edited in src/data/post/)",
+          "retired": true
         },
         {
           "value": "assets",
