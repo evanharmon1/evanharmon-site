@@ -1,0 +1,14 @@
+# Permanent redirects for article URLs published before the redesign, when posts
+# lived at the site root instead of under /blog/.
+#
+# Netlify and the Cloudflare Worker both read this file from dist/. Cloudflare
+# matches the path exactly, so each URL is listed with and without a trailing
+# slash. scripts/validate-redirects.mjs checks these rules against the build.
+/book-summary-phoenix-project /blog/book-summary-phoenix-project 301
+/book-summary-phoenix-project/ /blog/book-summary-phoenix-project 301
+/how-to-setup-git-to-use-a-different-git-commit-identity-based-on-the-repos-directory /blog/how-to-setup-git-to-use-a-different-git-commit-identity-based-on-the-repos-directory 301
+/how-to-setup-git-to-use-a-different-git-commit-identity-based-on-the-repos-directory/ /blog/how-to-setup-git-to-use-a-different-git-commit-identity-based-on-the-repos-directory 301
+/kcte-ai-platforms /blog/kcte-ai-platforms 301
+/kcte-ai-platforms/ /blog/kcte-ai-platforms 301
+/kcte-claude-code-agentic-ai-design-patterns /blog/kcte-claude-code-agentic-ai-design-patterns 301
+/kcte-claude-code-agentic-ai-design-patterns/ /blog/kcte-claude-code-agentic-ai-design-patterns 301

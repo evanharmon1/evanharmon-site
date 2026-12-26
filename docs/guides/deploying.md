@@ -34,6 +34,15 @@ TTL with a renewal reminder (rotate via the token's Roll button + re-run
 `gh secret set CLOUDFLARE_API_TOKEN`). Also create `preview` and `production`
 GitHub Environments (see the post-generation CHECKLIST).
 
+## Redirects
+
+[`public/_redirects`](../../public/_redirects) is copied into `dist/` and read
+by both Netlify and the Cloudflare Worker, so a redirect added there works on
+either host. It holds the permanent redirects for articles published before the
+redesign, which lived at `/<slug>` instead of `/blog/<slug>`.
+`task validate:redirects` checks them against the build. The `/memex/*` proxy
+is still Netlify-only, in `netlify.toml`.
+
 ## Environments
 
 TODO: list the environments (e.g. preview, staging, production) and where each
