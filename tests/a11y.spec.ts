@@ -40,3 +40,45 @@ test('homepage has no detectable accessibility violations @a11y', async ({ page 
 //   const results = await new AxeBuilder({ page }).analyze()
 //   expect(results.violations).toEqual([])
 // })
+
+// Untagged on purpose: `task test:e2e` skips @a11y specs, and the a11y CI job
+// does not gate. axe cannot be relied on here either — it reports text over a
+// background image as "incomplete", not as a violation — so this measures the
+// colours a post actually paints.
+for (const palette of ['parchment', 'midnight']) {
+  test(`small article links meet 4.5:1 contrast in ${palette}`, async ({ page }) => {
+    await page.addInitScript((p) => localStorage.setItem('almanac-theme', p), palette);
+    await page.goto('/blog/book-summary-phoenix-project');
+    await expect(page.locator('html')).toHaveAttribute('data-palette', palette);
+
+    for (const selector of ['.post .back', '.post .tag']) {
+      const link = page.locator(selector).first();
+      await expect(link).toBeVisible();
+      const ratio = await link.evaluate((el) => {
+        const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+        const rgba = (css: string) => {
+          ctx.clearRect(0, 0, 1, 1);
+          ctx.fillStyle = css;
+          ctx.fillRect(0, 0, 1, 1);
+          return [...ctx.getImageData(0, 0, 1, 1).data];
+        };
+        const luminance = (rgb: number[]) => {
+          const [r, g, b] = rgb.map((v) => {
+            const c = v / 255;
+            return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+          });
+          return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        };
+        // The nearest opaque background is the paper the link sits on.
+        let node: Element | null = el;
+        while (node && rgba(getComputedStyle(node).backgroundColor)[3] < 255) node = node.parentElement;
+        if (!node) throw new Error('no opaque background behind the link');
+        const [light, dark] = [getComputedStyle(el).color, getComputedStyle(node).backgroundColor]
+          .map((css) => luminance(rgba(css).slice(0, 3)))
+          .sort((a, b) => b - a);
+        return (light + 0.05) / (dark + 0.05);
+      });
+      expect(ratio, `${selector} on ${palette}`).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+}
