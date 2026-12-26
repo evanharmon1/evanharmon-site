@@ -95,9 +95,8 @@ No deployment or measurement is performed on this path.
   The **`e2e`** job is separate from `build-test` on purpose: Playwright serves
   the app, and everything an agent runs locally (`check`/`build`/`test`/
   `verify`) is kept port-free so parallel worktrees don't collide. It builds
-  first, then runs `task test:e2e`. It remains outside the aggregate `verify`
-  gate while the mobile Safari full-page screenshot limit is tracked in #59;
-  the job still runs and reports its result. See [tests.md](tests.md).
+  first, then runs `task test:e2e`. It is blocking: the aggregate `verify`
+  gate lists it in `needs` and checks its result. See [tests.md](tests.md).
 - `claude-plan` / `claude-implement` / `claude-review` — **mention-only**: an
   explicit `@claude` mention naming `plan`, `implement`, or `review` in a
   comment or review from a sender on the `claude_authorized_members` allowlist. There is no
