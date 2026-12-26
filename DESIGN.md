@@ -70,7 +70,7 @@ theme-aware. Raw hex lives only in the theme blocks of `globals.css`.
 | `paper-edge` | `#d7c8a2`           | Deepest paper edge                                |
 | `ink`        | `#181410`           | Primary text                                      |
 | `ink-soft`   | `#443928`           | Secondary text / body                             |
-| `ink-faint`  | `#8b7c5c`           | Muted labels, captions                            |
+| `ink-faint`  | `#685d45`           | Muted labels, captions                            |
 | `line`       | `#c6b78d`           | Hairline borders                                  |
 | `rule`       | `#9c8757`           | Stronger rules, engraved keylines                 |
 | `accent`     | `#1d6b41`           | **Deep garden green** — eyebrows, numerals, links |
@@ -239,8 +239,9 @@ animation is gated behind `prefers-reduced-motion`.
 
 ## 9. Accessibility
 
-- **Contrast:** body `ink`/`ink-soft` on `paper` clears AA. Keep `ink-faint` for
-  non-essential meta only. Warm-white `#f4eedd` on the CTA blocks clears AA.
+- **Contrast:** body `ink`/`ink-soft` on `paper` clears AA. `ink-faint` clears
+  AA on `paper` and `paper-2` too, but keep it for muted meta. Warm-white
+  `#f4eedd` on the CTA blocks clears AA.
 - **Don't rely on the accent alone** for meaning (links also underline on hover;
   add focus-visible rings).
 - **Focus:** every interactive element gets a visible 2px `accent` outline.
