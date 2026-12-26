@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Releases are cut manually with `task release:patch|minor|major` (never
 automatically on merge).
 
+## [0.3.14](https://github.com/evanharmon1/evanharmon-site/compare/v0.3.13...v0.3.14) (2026-12-26)
+
+
+### Bug Fixes
+
+* **blog:** redirect the four pre-redesign article URLs to /blog/ ([#242](https://github.com/evanharmon1/evanharmon-site/issues/242)) ([aa2c834](https://github.com/evanharmon1/evanharmon-site/commit/aa2c834789006f6dbb8cb5cc490ed2f649ea8753))
+* **deps:** clear the high parse5 and domutils advisories ([#236](https://github.com/evanharmon1/evanharmon-site/issues/236)) ([0fb8ab7](https://github.com/evanharmon1/evanharmon-site/commit/0fb8ab778d3a408173a9f04bdad89a1ff0616e9a))
+
 ## [0.3.13](https://github.com/evanharmon1/evanharmon-site/compare/v0.3.12...v0.3.13) (2026-12-20)
 
 
