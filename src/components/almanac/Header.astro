@@ -16,19 +16,7 @@ const { brandHref = '/' } = Astro.props;
     </a>
 
     <div class="bar-right">
-      <nav class="nav" aria-label="Primary">
-        {NAV.map((n) => <a href={n.href}>{n.label}</a>)}
-      </nav>
-      <div class="head-actions">
-        <ThemeToggle />
-        <a class="head-btn" href="/rss.xml" aria-label="RSS feed">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
-            <path
-              d="M6.18 15.64a2.18 2.18 0 1 0 0 4.36 2.18 2.18 0 0 0 0-4.36zM4 4.44v2.83c7.03 0 12.73 5.7 12.73 12.73h2.83C19.56 11.39 12.61 4.44 4 4.44zM4 9.1v2.83c4.44 0 8.04 3.6 8.04 8.04h2.83C14.87 14.05 10.05 9.1 4 9.1z"
-            ></path>
-          </svg>
-        </a>
-      </div>
+      {/* The toggle precedes the nav so Tab moves from it into the open menu. */}
       <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
         <svg class="ico ico-open" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
           <path
@@ -49,6 +37,19 @@ const { brandHref = '/' } = Astro.props;
           ></path>
         </svg>
       </button>
+      <nav class="nav" aria-label="Primary">
+        {NAV.map((n) => <a href={n.href}>{n.label}</a>)}
+      </nav>
+      <div class="head-actions">
+        <ThemeToggle />
+        <a class="head-btn" href="/rss.xml" aria-label="RSS feed">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+            <path
+              d="M6.18 15.64a2.18 2.18 0 1 0 0 4.36 2.18 2.18 0 0 0 0-4.36zM4 4.44v2.83c7.03 0 12.73 5.7 12.73 12.73h2.83C19.56 11.39 12.61 4.44 4 4.44zM4 9.1v2.83c4.44 0 8.04 3.6 8.04 8.04h2.83C14.87 14.05 10.05 9.1 4 9.1z"
+            ></path>
+          </svg>
+        </a>
+      </div>
     </div>
   </div>
 </header>
@@ -171,6 +172,7 @@ const { brandHref = '/' } = Astro.props;
   /* gilt circle icon button — matches the theme + RSS buttons */
   .nav-toggle {
     display: none;
+    order: 1; /* first in the DOM, last in the bar */
     place-items: center;
     width: 34px;
     height: 34px;
@@ -248,4 +250,9 @@ const { brandHref = '/' } = Astro.props;
   };
   toggle?.addEventListener('click', () => setOpen(!nav?.classList.contains('open')));
   nav?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !nav?.classList.contains('open')) return;
+    setOpen(false);
+    toggle?.focus();
+  });
 </script>
