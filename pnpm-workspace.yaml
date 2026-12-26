@@ -93,6 +93,15 @@ overrides:
   vite@7: '>=7.3.7 <8'
   # security-audit-fix: cross-spawn@7 — GHSA-ghv9-86vm-4v8m
   cross-spawn@7: '>=7.1.0 <8'
+  # Deliberate major lifts: the scheduled audit-fix task refuses these because
+  # upstream published no patch inside the resolved major. Each parent still
+  # declares the old line, so re-check and drop a lift once its parent moves.
+  # parse5 7 — GHSA-wp8c-jm64-5g84. Lift its only parent, not parse5 itself:
+  # hast-util-raw 9.1.0 drops trailing text when forced onto parse5 8, and
+  # 9.2.2 is the first release that declares and supports parse5 ^8.1.0.
+  hast-util-raw@9: '>=9.2.2 <10'
+  # domutils@3 — GHSA-42h4-gpjh-8xhf, GHSA-67qx-9g9r-35qr (via css-select under svgo)
+  domutils@3: '>=4.1.0 <5'
 # Local customization (not from the harmon-init template): expose Astro's
 # transitive deps at the root node_modules so direct imports like
 # `@astrojs/markdown-remark` (used in src/utils/frontmatter.ts) resolve. This
