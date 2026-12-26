@@ -317,6 +317,7 @@ tasks:
       - task: validate:jsonld
       - task: validate:og
       - task: validate:responsive
+      - task: validate:redirects
       - task: validate:links
 
   validate:jsonld:
@@ -333,6 +334,11 @@ tasks:
     desc: Validate mobile/responsive viewport markers in the built site (dist/)
     cmds:
       - node scripts/validate-responsive.mjs
+
+  validate:redirects:
+    desc: Validate the pre-redesign article redirects against the built site (dist/)
+    cmds:
+      - node scripts/validate-redirects.mjs
 
   validate:links:
     desc: Check the built site (dist/) for broken internal links (lychee, offline)
