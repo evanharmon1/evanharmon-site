@@ -74,7 +74,8 @@ const PAIRS = [
   ['accent', 'paper', 4.5, true], // eyebrows, links, numerals
   ['cta-ink', 'cta-2', 4.5, true], // block heading on the lighter end of the block
   ['cta-body', 'cta-2', 4.5, true], // block body
-  ['ink-faint', 'paper', 3.0, true], // muted meta (non-essential / large)
+  ['ink-faint', 'paper', 4.5, true], // muted meta — set small, so normal-text AA
+  ['ink-faint', 'paper-2', 4.5, true], // muted meta on the tinted band
   ['error', 'paper', 4.5, true], // invalid-field note text (.field-error)
   ['error', 'paper-2', 4.5, true], // error note on the tinted band
   ['gold', 'paper', 3.0, false], // gilt accents — decorative, advisory only
