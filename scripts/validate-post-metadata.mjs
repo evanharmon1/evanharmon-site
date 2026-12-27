@@ -157,6 +157,19 @@ const fail = (message) => {
   errors++;
 };
 
+function assertRobots(label, head, expectedRobots) {
+  const robots = getMetaContents(head, 'name', 'robots');
+  if (expectedRobots === null) {
+    if (robots.length !== 0) {
+      fail(`[${label}] expected no robots meta tag, found ${JSON.stringify(robots)}`);
+    }
+  } else if (robots.length !== 1) {
+    fail(`[${label}] expected 1 robots meta tag, found ${robots.length}`);
+  } else if (robots[0] !== expectedRobots) {
+    fail(`[${label}] robots was "${robots[0]}", expected "${expectedRobots}"`);
+  }
+}
+
 // Resolve realpath so Astro/Vite see a canonical path on macOS where /var is a symlink.
 const tmpRoot = realpathSync(mkdtempSync(join(tmpdir(), 'validate-post-metadata-')));
 
@@ -209,16 +222,14 @@ try {
         fail(`[${post.slug}] og:url was "${ogUrls[0]}", expected "${post.expectedCanonical}"`);
       }
 
-      const robots = getMetaContents(head, 'name', 'robots');
-      if (post.expectedRobots === null) {
-        if (robots.length !== 0) {
-          fail(`[${post.slug}] expected no robots meta tag, found ${JSON.stringify(robots)}`);
-        }
-      } else if (robots.length !== 1) {
-        fail(`[${post.slug}] expected 1 robots meta tag, found ${robots.length}`);
-      } else if (robots[0] !== post.expectedRobots) {
-        fail(`[${post.slug}] robots was "${robots[0]}", expected "${post.expectedRobots}"`);
-      }
+      assertRobots(post.slug, head, post.expectedRobots);
+    }
+
+    const notFoundPath = join(tmpRoot, 'dist', '404.html');
+    if (!existsSync(notFoundPath)) {
+      fail('[404.html] rendered page not found at dist/404.html');
+    } else {
+      assertRobots('404.html', getHead(readFileSync(notFoundPath, 'utf-8')), 'noindex, nofollow');
     }
 
     // The build above proved the real posts validate; now verify schema rejection in one sync.
@@ -248,7 +259,7 @@ try {
     process.exitCode = 1;
   } else {
     console.log(
-      `Post metadata OK: ${VALID_POSTS.length} rendered case(s) verified and ${EXPECTED_SYNC_ERRORS.length} schema fault(s) rejected`
+      `Post metadata OK: ${VALID_POSTS.length} rendered post case(s) and 404.html verified, ${EXPECTED_SYNC_ERRORS.length} schema fault(s) rejected`
     );
   }
 } finally {
