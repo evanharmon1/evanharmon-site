@@ -1,6 +1,6 @@
 // Validate that package.json's engines.node range is accepted by every
-// non-platform-specific package in pnpm-lock.yaml and intersects every Node
-// version pinned in netlify.toml and .github/.
+// non-platform-specific package in pnpm-lock.yaml and accepts the newest
+// release each Node pin in netlify.toml and .github/ can select.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import semver from 'semver';
@@ -45,11 +45,11 @@ function parseLockfilePackages(text) {
       break;
     }
 
-    const header = line.match(/^ {2}(.+):\s*$/);
+    const header = line.match(/^ {2}(\S.*):\s*$/);
     if (header) {
       flush();
       const name = header[1].trim().replace(/^['"]|['"]$/g, '');
-      current = { name, node: null, platformSpecific: false };
+      current = { name, node: null, platformSpecific: false, unreadableEngines: false };
       continue;
     }
     if (!current) continue;
@@ -60,10 +60,14 @@ function parseLockfilePackages(text) {
       continue;
     }
 
-    const engines = line.match(/^ {4}engines:\s*\{([^}]*)\}/);
-    if (engines) {
-      const node = engines[1].match(/(?:^|,)\s*node:\s*(?:'([^']*)'|"([^"]*)"|([^,}]+))/);
-      if (node) current.node = (node[1] ?? node[2] ?? node[3]).trim();
+    if (/^ {4}engines:/.test(line)) {
+      const inline = line.match(/^ {4}engines:\s*\{([^}]*)\}\s*$/);
+      if (!inline) {
+        current.unreadableEngines = true;
+      } else {
+        const node = inline[1].match(/(?:^|,)\s*node:\s*(?:'([^']*)'|"([^"]*)"|([^,}]+))/);
+        if (node) current.node = (node[1] ?? node[2] ?? node[3]).trim();
+      }
     }
   }
   flush();
@@ -87,12 +91,24 @@ function extractYamlValue(raw) {
   return trimmed.replace(/\s+#.*$/, '').trim();
 }
 
+// Floating pins like "22" or "22.23" resolve to the newest release in that line.
+function newestPinnedVersion(pin) {
+  const match = pin.match(/^(0|[1-9]\d*)(?:\.(0|[1-9]\d*))?(?:\.(0|[1-9]\d*))?$/);
+  if (!match) return null;
+  return `${match[1]}.${match[2] ?? '999999'}.${match[3] ?? '999999'}`;
+}
+
 const packages = parseLockfilePackages(readFileSync('pnpm-lock.yaml', 'utf-8'));
 let checkedPackages = 0;
 let sawAstro = false;
 
 for (const entry of packages) {
-  if (entry.platformSpecific || entry.node === null) continue;
+  if (entry.platformSpecific) continue;
+  if (entry.unreadableEngines) {
+    fail(`[${entry.name}] has non-inline engines entry that cannot be parsed`);
+    continue;
+  }
+  if (entry.node === null) continue;
   checkedPackages++;
   if (entry.name.startsWith('astro@')) sawAstro = true;
 
@@ -147,10 +163,13 @@ if (githubPins.length === 0) {
 
 const pins = [...netlifyPins, ...githubPins];
 for (const pin of pins) {
-  if (!isValidRange(pin.version)) {
-    fail(`[${pin.source}] has invalid Node pin "${pin.version}"`);
-  } else if (!semver.intersects(declared, pin.version)) {
-    fail(`[${pin.source}] pins Node "${pin.version}", which does not intersect "${declared}"`);
+  const newest = newestPinnedVersion(pin.version);
+  if (!newest) {
+    fail(
+      `[${pin.source}] has unsupported Node pin "${pin.version}" (expected major, major.minor, or major.minor.patch)`
+    );
+  } else if (!semver.satisfies(newest, declared)) {
+    fail(`[${pin.source}] pins Node "${pin.version}", whose newest release (${newest}) does not satisfy "${declared}"`);
   }
 }
 
