@@ -18,18 +18,37 @@ import '@fontsource/old-standard-tt/700.css';
 import '@fontsource/playfair-display/400-italic.css';
 import '@fontsource/playfair-display/500-italic.css';
 
+interface Robots {
+  index?: boolean;
+  follow?: boolean;
+}
+
 interface Props {
   title?: string;
   description?: string;
   image?: string;
+  canonical?: string;
+  robots?: Robots;
   noindex?: boolean;
 }
 
-const { title, description = SITE.description, image = '/images/og-image.png', noindex = false } = Astro.props;
+const {
+  title,
+  description = SITE.description,
+  image = '/images/og-image.png',
+  canonical: canonicalOverride,
+  robots,
+  noindex = false,
+} = Astro.props;
 
 const fullTitle = title ? `${title} — ${SITE.name}` : `${SITE.name} — Almanac`;
-const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url).toString();
+const canonical = canonicalOverride ?? new URL(Astro.url.pathname, Astro.site ?? SITE.url).toString();
 const ogImage = new URL(image, Astro.site ?? SITE.url).toString();
+
+const robotsDirectives: string[] = [];
+if (noindex || robots?.index === false) robotsDirectives.push('noindex');
+if (noindex || robots?.follow === false) robotsDirectives.push('nofollow');
+const robotsContent = robotsDirectives.length > 0 ? robotsDirectives.join(', ') : undefined;
 ---
 
 <!doctype html>
@@ -41,7 +60,7 @@ const ogImage = new URL(image, Astro.site ?? SITE.url).toString();
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {robotsContent && <meta name="robots" content={robotsContent} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name}’s Blog`} href="/rss.xml" />

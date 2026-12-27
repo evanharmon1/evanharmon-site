@@ -321,6 +321,7 @@ tasks:
       - task: validate:responsive
       - task: validate:redirects
       - task: validate:dates
+      - task: validate:post-metadata
       - task: validate:links
 
   validate:node-range:
@@ -352,6 +353,11 @@ tasks:
     desc: Validate post dates stay identical across UTC and America/Chicago builds
     cmds:
       - node scripts/validate-dates.mjs
+
+  validate:post-metadata:
+    desc: Validate post metadata overrides render in head and unsupported keys fail schema checks
+    cmds:
+      - node scripts/validate-post-metadata.mjs
 
   validate:links:
     desc: Check the built site (dist/) for broken internal links (lychee, offline)
