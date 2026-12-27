@@ -314,11 +314,17 @@ tasks:
   validate:
     desc: Validate project config/artifacts
     cmds:
+      - task: validate:node-range
       - task: validate:jsonld
       - task: validate:og
       - task: validate:responsive
       - task: validate:redirects
       - task: validate:links
+
+  validate:node-range:
+    desc: Validate package.json engines.node against pnpm-lock.yaml and CI/Netlify pins
+    cmds:
+      - node scripts/validate-node-range.mjs
 
   validate:jsonld:
     desc: Validate JSON-LD structured data in the built site (dist/)

@@ -2,7 +2,7 @@
   publish = "dist"
   command = "pnpm build"
 [build.environment]
-  # Astro 6 + engines ">= 21"; Netlify auto-detects pnpm from pnpm-lock.yaml.
+  # Match engines.node in package.json; Netlify auto-detects pnpm from pnpm-lock.yaml.
   NODE_VERSION = "22"
   # Netlify auto-runs `pip install -r requirements.txt` (whispers, for CI secret
   # scanning — not needed for the build). Pin Python to a version with a prebuilt
