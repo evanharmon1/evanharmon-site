@@ -3,7 +3,8 @@
 // Runs under `task verify:browsers` (npx playwright test). The engine × device
 // axis comes from playwright.config.ts `projects`; this spec adds the
 // route × theme axis and writes one full-page PNG per route × theme per project
-// into screenshots/<project>/.
+// into playwright-report/screenshots/<project>/ so the CI `e2e` job's
+// `playwright-report/` artifact upload carries them.
 //
 // The Almanac toggles theme via `data-palette` on <html> (default Midnight),
 // persisted in localStorage["almanac-theme"]. setTheme seeds that key before the
@@ -43,12 +44,13 @@ for (const route of ROUTES) {
         devicePixelRatio: window.devicePixelRatio || 1,
       }));
       const totalPixels = metrics.scrollHeight * metrics.devicePixelRatio;
+      const screenshotPath = `playwright-report/screenshots/${testInfo.project.name}/${slugify(route)}-${label}.png`;
 
       if (totalPixels > maxSurfacePixels) {
         const safeHeight = Math.floor((maxSurfacePixels - 100) / metrics.devicePixelRatio);
         const viewport = page.viewportSize();
         await page.screenshot({
-          path: `screenshots/${testInfo.project.name}/${slugify(route)}-${label}.png`,
+          path: screenshotPath,
           clip: {
             x: 0,
             y: 0,
@@ -58,7 +60,7 @@ for (const route of ROUTES) {
         });
       } else {
         await page.screenshot({
-          path: `screenshots/${testInfo.project.name}/${slugify(route)}-${label}.png`,
+          path: screenshotPath,
           fullPage: true,
         });
       }
