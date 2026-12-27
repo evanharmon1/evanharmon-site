@@ -32,6 +32,16 @@ test('homepage has no detectable accessibility violations @a11y', async ({ page 
   expect(results.violations).toEqual([]);
 });
 
+// Untagged on purpose: `task test:e2e` skips @a11y specs, and only that task gates.
+// The bio's first letter is a separate element so it can be styled as a drop cap;
+// assistive technology must still read the whole first word.
+for (const path of ['/', '/about']) {
+  test(`the bio on ${path} is read with its first letter`, async ({ page }) => {
+    await page.goto(path);
+    expect(await page.locator('.bio').ariaSnapshot()).toMatch(/^- paragraph: I’m a technologist/);
+  });
+}
+
 // The reason axe-in-Playwright beats Lighthouse: test INTERACTIVE states too.
 // Uncomment and adapt once the app has real UI:
 // test('nav menu (open) has no violations @a11y', async ({ page }) => {
