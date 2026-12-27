@@ -1,5 +1,5 @@
-// reflow.spec.ts — long unbroken strings in article prose must stay inside a
-// 320px viewport without changing how ordinary prose wraps.
+// reflow.spec.ts — articles and the site header must stay inside a 320px
+// viewport without changing how ordinary prose wraps.
 import { expect, test, type Page } from '@playwright/test';
 
 const OVERFLOW_ARTICLES = [
@@ -58,6 +58,26 @@ for (const path of OVERFLOW_ARTICLES) {
     // Guard against vacuously passing if the selectors match nothing.
     expect(checked).toBeGreaterThan(0);
     expect(overflows).toEqual([]);
+
+    // Check bar bounds directly so subpixel overflow fails even when scrollWidth rounds down.
+    const header = await page.evaluate(() => {
+      const bar = document.querySelector('.site-head .bar')?.getBoundingClientRect();
+      const brand = document.querySelector('.site-head .brand')?.getBoundingClientRect();
+      const toggle = document.querySelector('.site-head .nav-toggle')?.getBoundingClientRect();
+      if (!bar || !brand || !toggle || bar.width === 0 || brand.width === 0 || toggle.width === 0) return null;
+      return {
+        bar: { left: bar.left, right: bar.right },
+        brand: { left: brand.left, right: brand.right },
+        toggle: { left: toggle.left, right: toggle.right },
+      };
+    });
+
+    expect(header).not.toBeNull();
+    if (!header) return;
+    for (const item of [header.brand, header.toggle]) {
+      expect(item.left).toBeGreaterThanOrEqual(header.bar.left - 0.5);
+      expect(item.right).toBeLessThanOrEqual(header.bar.right + 0.5);
+    }
   });
 }
 
