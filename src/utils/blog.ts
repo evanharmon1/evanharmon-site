@@ -15,9 +15,21 @@ export function postHref(post: Post): string {
   return `/blog/${post.id}`;
 }
 
-const MONTH_YEAR = new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric' });
+// Posts store publishDate as midnight UTC; pin formatting to UTC so the build timezone cannot shift the day.
+export const EDITORIAL_TIME_ZONE = 'UTC';
+
+const MONTH_YEAR = new Intl.DateTimeFormat('en', {
+  month: 'short',
+  year: 'numeric',
+  timeZone: EDITORIAL_TIME_ZONE,
+});
 // day-month-year, e.g. "12 Dec 2025" — suits the almanac's ledger
-const DAY_MONTH_YEAR = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+const DAY_MONTH_YEAR = new Intl.DateTimeFormat('en-GB', {
+  day: '2-digit',
+  month: 'short',
+  year: 'numeric',
+  timeZone: EDITORIAL_TIME_ZONE,
+});
 
 /** Map a post to the ledger row shape used by <Ledger>. `withDay` includes the day. */
 export function toLedger(post: Post, opts: { withDay?: boolean } = {}): LedgerPost {
@@ -36,7 +48,12 @@ export function toLedger(post: Post, opts: { withDay?: boolean } = {}): LedgerPo
 /** Long-form date, e.g. "12 December 2025". */
 export function formatLongDate(date?: Date): string {
   if (!date) return '';
-  return new Intl.DateTimeFormat('en', { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
+  return new Intl.DateTimeFormat('en', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: EDITORIAL_TIME_ZONE,
+  }).format(date);
 }
 
 /** URL-safe slug for a tag. */
