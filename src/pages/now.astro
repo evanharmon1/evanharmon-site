@@ -242,8 +242,8 @@ import RuleOrn from '~/components/almanac/RuleOrn.astro';
       opacity 0.22s ease,
       transform 0.22s ease;
   }
-  .now-figure:hover .now-figcap,
-  .now-figure:focus-within .now-figcap {
+  .now-figure:not(.is-dismissed):hover .now-figcap,
+  .now-figure:not(.is-dismissed):focus-within .now-figcap {
     opacity: 1;
     transform: translate(-50%, 0);
   }
@@ -299,13 +299,16 @@ import RuleOrn from '~/components/almanac/RuleOrn.astro';
 
 <script>
   const figure = document.querySelector<HTMLElement>('.now-figure');
+  const clearDismissed = () => figure?.classList.remove('is-dismissed');
+  figure?.addEventListener('focusin', clearDismissed);
+  figure?.addEventListener('pointerenter', clearDismissed);
   // WebKit keeps focus on the figure when plain text is tapped, leaving :focus-within true.
   document.addEventListener('pointerdown', (e) => {
     if (!figure || document.activeElement !== figure) return;
     if (e.target instanceof Node && figure.contains(e.target)) return;
     figure.blur();
   });
-  figure?.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') figure.blur();
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') figure?.classList.add('is-dismissed');
   });
 </script>

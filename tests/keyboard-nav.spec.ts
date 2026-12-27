@@ -88,11 +88,16 @@ test('now page caption opens via Tab and closes via Tab or Escape', async ({ pag
 
   await page.reload();
   await tabToFigure();
+  await figure.hover();
   await expect(caption).toHaveCSS('opacity', '1');
 
   await page.keyboard.press('Escape');
-  await expect(figure).not.toBeFocused();
+  await expect(figure).toBeFocused();
   await expect(caption).toHaveCSS('opacity', '0');
+
+  await page.locator('.now-intro').hover();
+  await figure.hover();
+  await expect(caption).toHaveCSS('opacity', '1');
 });
 
 test.describe('now page caption on touch', () => {
