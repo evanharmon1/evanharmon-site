@@ -144,6 +144,9 @@ importers:
       reading-time:
         specifier: ^1.5.0
         version: 1.5.0
+      semver:
+        specifier: ^7.8.6
+        version: 7.8.6
       sharp:
         specifier: '>=0.35.5 <0.36'
         version: 0.35.6(@types/node@24.12.4)
