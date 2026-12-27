@@ -1,0 +1,58 @@
+// tags.ts — pure tag slugging, URL encoding, and collision detection (no Astro imports so Node can run tests directly).
+
+export interface TagSummary {
+  tag: string;
+  slug: string;
+  count: number;
+}
+
+function canonicalTag(tag: string): string {
+  return tag.normalize('NFC').trim().toLowerCase();
+}
+
+/** URL-safe slug for a tag. */
+export function tagSlug(tag: string): string {
+  return (
+    tag
+      .normalize('NFC')
+      .trim()
+      .toLowerCase()
+      // Spell out '+' and '#' as words so tags like C++, C#, and C keep distinct slugs.
+      .replace(/\+/g, ' plus ')
+      .replace(/#/g, ' sharp ')
+      .replace(/[^\p{L}\p{M}\p{N}]+/gu, '-')
+      .replace(/^-+|-+$/g, '')
+  );
+}
+
+/** A tag's archive URL: /blog/tag/<encoded-slug>. */
+export function tagHref(tag: string): string {
+  return `/blog/tag/${encodeURIComponent(tagSlug(tag))}`;
+}
+
+/** Group tags by slug, sorted by slug. Throws on empty slugs or distinct tags sharing an archive. */
+export function groupTags(tags: readonly string[]): TagSummary[] {
+  const bySlug = new Map<string, { summary: TagSummary; canonical: string }>();
+
+  for (const tag of tags) {
+    const slug = tagSlug(tag);
+    if (!slug) {
+      throw new Error(`Tag ${JSON.stringify(tag)} produces an empty slug and cannot have an archive page.`);
+    }
+
+    const canonical = canonicalTag(tag);
+    const existing = bySlug.get(slug);
+    if (existing) {
+      if (existing.canonical !== canonical) {
+        throw new Error(
+          `Tags ${JSON.stringify(existing.summary.tag)} and ${JSON.stringify(tag)} both resolve to ${tagHref(tag)}.`
+        );
+      }
+      existing.summary.count += 1;
+    } else {
+      bySlug.set(slug, { summary: { tag, slug, count: 1 }, canonical });
+    }
+  }
+
+  return [...bySlug.values()].map((entry) => entry.summary).sort((a, b) => a.slug.localeCompare(b.slug));
+}

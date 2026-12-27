@@ -6,8 +6,9 @@ import Footer from '~/components/almanac/Footer.astro';
 import RuleOrn from '~/components/almanac/RuleOrn.astro';
 import Button from '~/components/almanac/Button.astro';
 import PostImage from '~/components/almanac/PostImage.astro';
-import { formatLongDate, tagHref } from '~/utils/blog';
+import { formatLongDate } from '~/utils/blog';
 import type { Post } from '~/utils/blog';
+import { tagHref } from '~/utils/tags';
 
 interface Props {
   post: Post;

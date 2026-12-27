@@ -109,6 +109,7 @@ tasks:
       - task: test:agent-instructions-size
       - task: test:agent-skill-links
       - task: test:astro-compress-parity
+      - task: test:tag-slugs
       - task: test:agent-registry
       - task: test:result-schemas
       - task: test:skills-template-compatibility
@@ -365,6 +366,11 @@ tasks:
     desc: Fail when prettier's astroCompressHTML disagrees with astro.config's compressHTML
     cmds:
       - ./scripts/test-astro-compress-parity.sh
+
+  test:tag-slugs:
+    desc: Unit-test tag slugging, encoding, and collision detection
+    cmds:
+      - node --test scripts/test-tag-slugs.mjs
 
   test:render-parity:
     # Builds the merge-base AND HEAD (two full Astro builds), so this is
