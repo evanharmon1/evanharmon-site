@@ -83,6 +83,13 @@ Two more things `task test:e2e` does, both to stay honest about the tiers:
   at a writable directory. The task prints both options rather than failing
   obscurely.
 
+### Screenshot captures
+
+The cross-browser sweep (`tests/brand-screenshots.spec.ts`) writes its PNG
+captures locally to `playwright-report/screenshots/<project>/`. In CI, those
+files are uploaded in the `playwright-report` artifact of the `e2e` job and
+kept for 7 days, including after a failing case.
+
 ## Conventions
 
 - Test files live in `tests/` at the repo root (or co-located per framework convention).
