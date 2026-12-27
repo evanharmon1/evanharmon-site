@@ -7,16 +7,14 @@ export interface TagSummary {
 }
 
 function canonicalTag(tag: string): string {
-  return tag.normalize('NFC').trim().toLowerCase();
+  // Normalize to NFC after lowercasing: case folding can produce sequences that compose in NFC (e.g. J+U+030C → U+01F0).
+  return tag.trim().toLowerCase().normalize('NFC');
 }
 
 /** URL-safe slug for a tag. */
 export function tagSlug(tag: string): string {
   return (
-    tag
-      .normalize('NFC')
-      .trim()
-      .toLowerCase()
+    canonicalTag(tag)
       // Spell out '+' and '#' as words so tags like C++, C#, and C keep distinct slugs.
       .replace(/\+/g, ' plus ')
       .replace(/#/g, ' sharp ')

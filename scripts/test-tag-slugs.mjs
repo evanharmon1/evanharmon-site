@@ -65,3 +65,16 @@ test('a tag made only of punctuation throws naming the tag', () => {
     (err) => err instanceof Error && err.message.includes('!!!')
   );
 });
+
+test('NFC normalization runs after lowercasing so composed lowercase forms match and clash accurately', () => {
+  assert.equal(tagSlug('J\u030C'), '\u01F0');
+  assert.deepEqual(groupTags(['J\u030C', '\u01F0']), [{ tag: 'J\u030C', slug: '\u01F0', count: 2 }]);
+  assert.throws(
+    () => groupTags(['J\u030C', '.\u01F0']),
+    (err) =>
+      err instanceof Error &&
+      err.message.includes('J\u030C') &&
+      err.message.includes('.\u01F0') &&
+      err.message.includes(tagHref('\u01F0'))
+  );
+});
