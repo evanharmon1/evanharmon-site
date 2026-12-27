@@ -12,8 +12,6 @@ tags:
   - business
   - management
   - leadership
-metadata:
-  canonical: https://evanharmon.com/book-summary-phoenix-project
 ---
 
 Authors: Gene Kim, Kevin Behr, and George Spafford
