@@ -13,7 +13,7 @@ import RuleOrn from '~/components/almanac/RuleOrn.astro';
     <div class="wrap now">
       <PageHeading title="Now" sub="What I'm up to lately" center />
 
-      <figure class="now-figure">
+      <figure class="now-figure" tabindex="0">
         <PostImage
           src="~/assets/images/flammarion.jpeg"
           alt="The Flammarion engraving — a traveller peers through the edge of the firmament"
@@ -21,7 +21,7 @@ import RuleOrn from '~/components/almanac/RuleOrn.astro';
           sizes="(max-width: 540px) 80vw, 420px"
           loading="eager"
         />
-        <figcaption class="now-figcap" role="tooltip">
+        <figcaption class="now-figcap">
           <span class="cap-t">The Flammarion Engraving</span>
           <span class="cap-d"
             >Often interpreted as a symbol of curiosity, scientific discovery, or breaking through an old
@@ -217,7 +217,7 @@ import RuleOrn from '~/components/almanac/RuleOrn.astro';
       inset 0 0 0 3px var(--color-paper),
       inset 0 0 0 4px color-mix(in oklab, var(--color-rule) 45%, transparent);
   }
-  /* floating label that fades in over the engraving on hover */
+  /* floating label that fades in over the engraving on hover or focus */
   .now-figcap {
     position: absolute;
     left: 50%;
@@ -296,3 +296,16 @@ import RuleOrn from '~/components/almanac/RuleOrn.astro';
     margin-top: 2.5rem;
   }
 </style>
+
+<script>
+  const figure = document.querySelector<HTMLElement>('.now-figure');
+  // WebKit keeps focus on the figure when plain text is tapped, leaving :focus-within true.
+  document.addEventListener('pointerdown', (e) => {
+    if (!figure || document.activeElement !== figure) return;
+    if (e.target instanceof Node && figure.contains(e.target)) return;
+    figure.blur();
+  });
+  figure?.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') figure.blur();
+  });
+</script>
