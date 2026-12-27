@@ -37,9 +37,15 @@ post-generation [docs/CHECKLIST.md](docs/CHECKLIST.md).
 
 ## Deployment
 
-Static site deployed via [`netlify.toml`](./netlify.toml) (publishes `dist/`,
-builds with `pnpm build`). GitHub Actions in
-[`.github/workflows/`](./.github/workflows/) run build, lint, security, and
+Netlify serves evanharmon.com and publishes every merge to `main`. Edit
+[`netlify.toml`](./netlify.toml) for live build settings and the `/memex` proxy.
+The Cloudflare Worker is the planned replacement and serves no public site
+traffic. Its configuration is in [`wrangler.jsonc`](./wrangler.jsonc).
+[Issue #34](https://github.com/evanharmon1/evanharmon-site/issues/34) tracks
+the switch to the Worker.
+See the [deployment guide](./docs/guides/deploying.md) for details.
+
+GitHub Actions in [`.github/workflows/`](./.github/workflows/) run build, lint, security, and
 CodeQL checks.
 
 ## Project Structure
@@ -96,7 +102,8 @@ same `task` targets as local hooks.
 | `snyk-scheduled.yml` | Optional weekly Snyk SAST/SCA second opinion; advisory and never a required PR check |
 | `devcontainer-build.yml` | Prebuilds devcontainer images to GHCR on merge to main |
 | `claude-plan/implement/review.yml` | Mention-only: an `@claude` mention naming `plan`/`implement`/`review` from an authorized sender; each run holds `claim:claude` |
-| `release.yml` | release-please maintains a release PR; merging it cuts the release |
+| `release.yml` | release-please maintains a release PR. Merging it cuts the release and deploys the Cloudflare Worker. |
+| `deploy-preview.yml` | Uploads Cloudflare Worker previews for eligible PRs and posts the URLs in a PR comment. |
 
 Branch protection: `main` requires a PR with code-owner approval and the
 `verify` + `security` + `codeql-verify` checks (importable ruleset in `.github/`; see

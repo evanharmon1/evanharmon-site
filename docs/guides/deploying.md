@@ -1,66 +1,96 @@
 # Deploying
 
-How to deploy Evan Harmon Website. For the shape of the CI/CD pipeline see
-[../architecture/ci-cd.md](../architecture/ci-cd.md); for production operational
-procedures and rollback runbooks see [../runbooks/](../runbooks/index.md).
+Netlify serves evanharmon.com today, including `/memex` and `/now`. The `www`
+host redirects to the apex. The `/now` route is an ordinary page of the site.
+These hosting facts were checked on 2026-12-27.
 
-The site is served by the `evanharmon-site` **Cloudflare Worker** (static
-assets, configured in [`wrangler.jsonc`](../../wrangler.jsonc)). All deploys
-run from GitHub Actions via `cloudflare/wrangler-action`. Custom domains are
-managed outside wrangler (Terraform `cloudflare_workers_custom_domain`, or the
-dashboard).
-
-- **Preview**: every same-repo PR uploads a non-production Worker *version*
-  (`deploy-preview.yml`) — versioned + branch-alias URLs on workers.dev,
-  posted as a sticky PR comment. Preview versions never receive production
-  traffic. Skips gracefully when `CLOUDFLARE_API_TOKEN` is unavailable.
-- **Production**: merging the release-please release PR makes `release.yml`
-  build the tagged commit and run `wrangler deploy`. Normal merges to `main`
-  do **not** deploy production.
-- **Bootstrap / rollback**: Actions → *Release Please* → *Run workflow* with a
-  branch or tag deploys that ref directly — used once to create the Worker,
-  and to redeploy the previous release tag.
-
-> **Bootstrap before the first preview.** A preview (`wrangler versions upload`)
-> **requires the Worker to already exist** — the very first preview otherwise
-> fails with *"cannot upload a new version of a Worker that does not yet exist."*
-> On a brand-new repo, run the Bootstrap dispatch (a production `wrangler deploy`)
-> **once** to create the Worker; preview deploys work from then on.
-
-Credentials: `CLOUDFLARE_ACCOUNT_ID` is an org-level Actions **variable** (an
-identifier, not a secret); `CLOUDFLARE_API_TOKEN` is a repo **secret** — an
-Account API Token scoped to **Account → Workers Scripts → Edit** only, 1-year
-TTL with a renewal reminder (rotate via the token's Roll button + re-run
-`gh secret set CLOUDFLARE_API_TOKEN`). Also create `preview` and `production`
-GitHub Environments (see the post-generation CHECKLIST).
-
-## Redirects
-
-[`public/_redirects`](../../public/_redirects) is copied into `dist/` and read
-by both Netlify and the Cloudflare Worker, so a redirect added there works on
-either host. It holds the permanent redirects for articles published before the
-redesign, which lived at `/<slug>` instead of `/blog/<slug>`.
-`task validate:redirects` checks them against the build. The `/memex/*` proxy
-is still Netlify-only, in `netlify.toml`.
+The Cloudflare Worker `evanharmon-site` is the prepared replacement. It is
+deployed and serves no public site traffic. It has no custom domain and
+`workers_dev` is false.
 
 ## Environments
 
-TODO: list the environments (e.g. preview, staging, production) and where each
-one lives.
+| Host | Production | PR previews |
+| --- | --- | --- |
+| Netlify | Live site at evanharmon.com | One deploy preview per PR |
+| Cloudflare Worker | GitHub Environment `production` | GitHub Environment `preview` |
 
 ## How to deploy
 
-TODO: the steps or command to ship a change. Prefer a `task deploy` (or
-`deploy:<target>`) task so it stays the single source of truth.
+Netlify builds with `pnpm build` and publishes `dist/` after every merge to
+`main`. A merge goes live without a release.
 
-Build the production bundle with `task build` first.
+Merging the release-please PR makes [`release.yml`](../../.github/workflows/release.yml)
+build the tagged commit and run `wrangler deploy`. A normal merge does not
+deploy the Worker.
+
+[`deploy-preview.yml`](../../.github/workflows/deploy-preview.yml) uploads a
+Worker preview version for each eligible PR from this repository and posts the
+preview URLs in a PR comment. It skips docs-only PRs, fork PRs, and runs
+without `CLOUDFLARE_API_TOKEN`.
+
+> **Bootstrap before the first Worker preview.** A preview upload requires an
+> existing Worker. On a brand-new setup, run **Actions** → **Release Please**
+> → **Run workflow** from `main` once to create it.
+
+See the [CI/CD guide](../architecture/ci-cd.md) for workflow details.
 
 ## Rollback
 
-TODO: how to roll back a bad deploy. Capture the production procedure as a
-runbook in [../runbooks/](../runbooks/index.md).
+### Live site (Netlify)
 
-## Configuration & secrets
+1. In the Netlify project's **Deploys** list, open an earlier successful
+   deploy and select **Publish deploy**.
+2. Select **Lock to stop auto publishing** to keep the next merge to `main`
+   from replacing the restored deploy.
+3. Revert the bad change on `main` through a PR. Netlify still builds while
+   publishing is locked. When the revert deploy succeeds, select **Publish deploy**
+   on it. Then select **Unlock to start auto publishing**.
 
-TODO: deploy-time configuration and where secrets come from (1Password / CI
-secrets — see [../architecture/security.md](../architecture/security.md)).
+### Worker
+
+Revert the bad change on `main` through a PR. Then go to
+**Actions** → **Release Please** → **Run workflow** and select `main`.
+A run from `main` deploys everything on that branch, including unreleased changes.
+Use `main` for the dispatch because the `production` GitHub Environment
+accepts only protected branches. GitHub should refuse a dispatch from a
+release tag. Both Worker rollback routes are untested.
+
+See the [runbooks](../runbooks/index.md) for operational procedures.
+
+## Redirects and Memex
+
+Both hosts read [`public/_redirects`](../../public/_redirects) and
+[`public/_headers`](../../public/_headers) from `dist/`. The redirects file
+holds permanent redirects for older articles. Run `task validate:redirects`
+to check them against the build.
+
+Netlify proxies `/memex/*` to Obsidian Publish using
+[`netlify.toml`](../../netlify.toml). The Worker's `_redirects` file cannot
+proxy to another domain.
+
+## Configuration and secrets
+
+Edit [`netlify.toml`](../../netlify.toml) for Netlify's build settings,
+including `NODE_VERSION` and `PYTHON_VERSION`. Netlify needs no secret from
+this repository.
+
+Edit [`wrangler.jsonc`](../../wrangler.jsonc) for the Worker. The Worker
+workflows use the `CLOUDFLARE_ACCOUNT_ID` Actions variable and the
+`CLOUDFLARE_API_TOKEN` repository secret. Use an Account API Token scoped
+only to **Account → Workers Scripts → Edit**, with a one-year TTL and a
+renewal reminder. To rotate it, use the token's **Roll** button and update
+the repository secret with `gh secret set CLOUDFLARE_API_TOKEN`.
+
+See the [security guide](../architecture/security.md) for credential details.
+
+## Cutover
+
+[Issue #34](https://github.com/evanharmon1/evanharmon-site/issues/34) is open
+and all cutover work is pending. The switch will move the public site to the
+Worker's custom domains, which are managed outside `wrangler.jsonc`. The
+Worker's release workflow will then deploy the live site. Before the switch,
+that issue must settle how the Worker will serve `/memex`.
+
+Update this guide and the README at cutover. The live rollback procedure and
+the Memex route will change then.
