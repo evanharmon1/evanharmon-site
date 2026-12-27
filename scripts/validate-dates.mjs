@@ -102,15 +102,17 @@ try {
     const items = existsSync(rssPath) ? parseRssItems(readFileSync(rssPath, 'utf-8')) : [];
     const blogIndexHtml = existsSync(blogIndexPath) ? readFileSync(blogIndexPath, 'utf-8') : '';
 
-    if (items.length === 0) {
-      fail('[rss.xml] contains no <item> entries');
-    }
+    let datedPosts = 0;
 
     for (const item of items) {
-      if (!item.link || !item.pubDate) {
-        fail(`[rss.xml] item missing <link> or <pubDate> (link=${item.link ?? 'missing'})`);
+      if (!item.link) {
+        fail('[rss.xml] item missing <link>');
         continue;
       }
+      // publishDate is optional in src/content.config.ts; undated posts omit <pubDate>.
+      if (!item.pubDate) continue;
+
+      datedPosts++;
       const date = new Date(item.pubDate);
       if (Number.isNaN(date.getTime())) {
         fail(`[${item.link}] invalid <pubDate> "${item.pubDate}"`);
@@ -134,12 +136,16 @@ try {
       }
     }
 
+    if (datedPosts === 0) {
+      fail('[rss.xml] contains no dated <item> entries');
+    }
+
     if (errors > 0) {
       console.error(`\n${errors} date validation error(s)`);
       process.exitCode = 1;
     } else {
       console.log(
-        `Dates OK: ${items.length} post(s) and ${sortedPaths.length} file(s) identical across ${TIME_ZONES[0]} and ${TIME_ZONES[1]} builds`
+        `Dates OK: ${datedPosts} dated post(s) and ${sortedPaths.length} file(s) identical across ${TIME_ZONES[0]} and ${TIME_ZONES[1]} builds`
       );
     }
   }
