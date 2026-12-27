@@ -237,6 +237,15 @@ const { brandHref = '/' } = Astro.props;
       display: grid;
     }
   }
+
+  /* Tighten flex gaps on the narrowest phones so the menu button stays inside the bar. */
+  @media (max-width: 340px) {
+    .bar,
+    .bar-right,
+    .brand {
+      gap: 0.5rem;
+    }
+  }
 </style>
 
 <script>

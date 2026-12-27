@@ -7,7 +7,7 @@ import { defineConfig, devices } from '@playwright/test';
 // `pnpm preview` serves dist/ on :4321.
 export default defineConfig({
   testDir: './tests',
-  testMatch: /(brand-screenshots|a11y|keyboard-nav)\.spec\.ts/,
+  testMatch: /(brand-screenshots|a11y|keyboard-nav|reflow)\.spec\.ts/,
   fullyParallel: true,
   reporter: [['list']],
   use: {
