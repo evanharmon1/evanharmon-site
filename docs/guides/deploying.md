@@ -27,7 +27,8 @@ deploy the Worker.
 [`deploy-preview.yml`](../../.github/workflows/deploy-preview.yml) uploads a
 Worker preview version for each eligible PR from this repository and posts the
 preview URLs in a PR comment. It skips docs-only PRs, fork PRs, and runs
-without `CLOUDFLARE_API_TOKEN`.
+without `CLOUDFLARE_API_TOKEN`. Preview versions never receive production
+traffic.
 
 > **Bootstrap before the first Worker preview.** A preview upload requires an
 > existing Worker. On a brand-new setup, run **Actions** → **Release Please**
@@ -39,13 +40,18 @@ See the [CI/CD guide](../architecture/ci-cd.md) for workflow details.
 
 ### Live site (Netlify)
 
-1. In the Netlify project's **Deploys** list, open an earlier successful
-   deploy and select **Publish deploy**.
-2. Select **Lock to stop auto publishing** to keep the next merge to `main`
-   from replacing the restored deploy.
-3. Revert the bad change on `main` through a PR. Netlify still builds while
-   publishing is locked. When the revert deploy succeeds, select **Publish deploy**
-   on it. Then select **Unlock to start auto publishing**.
+1. In the project's **Deploys** list, select **Lock to stop auto publishing**.
+2. Open an earlier successful deploy and select **Publish deploy**.
+3. Check that the site shows the restored version and that auto publishing is
+   still locked.
+4. Revert the bad change on `main` through a PR. Netlify still builds while
+   publishing is locked. When the revert deploy succeeds, select
+   **Publish deploy** on it, check the site, and then select
+   **Unlock to start auto publishing**.
+
+Netlify deletes old deploys after its retention period, so you can only restore
+a deploy that still exists. These steps follow Netlify's documentation and have
+not been tried here.
 
 ### Worker
 
