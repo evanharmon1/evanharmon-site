@@ -15,10 +15,10 @@ interface Props {
   readingTime?: number;
 }
 const { post, readingTime } = Astro.props;
-const { title, excerpt, publishDate, category, tags = [], image } = post.data;
+const { title, excerpt, publishDate, category, tags = [], image, metadata } = post.data;
 ---
 
-<Layout title={title} description={excerpt}>
+<Layout title={title} description={excerpt} canonical={metadata?.canonical} robots={metadata?.robots}>
   <Header />
   <main class="wrap post">
     <a class="back" href="/blog">← Blog</a>
