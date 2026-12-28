@@ -23,6 +23,9 @@ const env = {
 };
 globalThis.fetch = async (url, init) => {
   upstream = { url, init };
+  if (url.includes('redirect')) {
+    return new Response(null, { status: 302, headers: { Location: 'https://example.com/memex/target' } });
+  }
   return new Response('upstream', { status: url.includes('missing') ? 404 : 200 });
 };
 
@@ -32,7 +35,10 @@ try {
     ['/memex/', '/memex/'],
     ['/memex/folder/note', '/memex/folder/note'],
     ['/memex/space%20and%2C%20comma', '/memex/space%20and%2C%20comma'],
-    ['/memex/a&b+c', '/memex/a%26b%2Bc'],
+    ['/memex/a&b+c', '/memex/a&b+c'],
+    ['/memex/Paramount%2B', '/memex/Paramount%2B'],
+    ['/memex/a%2Fb', '/memex/a%2Fb'],
+    ['/memex/percent%25', '/memex/percent%25'],
     ['/memex/note?x=1', '/memex/note'],
   ]) {
     upstream = undefined;
@@ -41,8 +47,14 @@ try {
       env
     );
     assert.equal(response.status, 200);
-    assert.equal(upstream.url, `https://publish.obsidian.md/serve?url=evanharmon.com${expected}`);
+    assert.equal(
+      upstream.url,
+      `https://publish.obsidian.md/serve?url=${encodeURIComponent(`evanharmon.com${expected}`)}`
+    );
+    assert.equal(new URL(upstream.url).searchParams.get('url'), `evanharmon.com${expected}`);
+    assert.equal(await response.text(), 'upstream');
     assert.equal(upstream.init.method, 'GET');
+    assert.equal(upstream.init.redirect, 'manual');
     assert.deepEqual(upstream.init.headers, { Accept: 'text/html' });
   }
 
@@ -63,6 +75,10 @@ try {
     assert.equal(assetRequest, request);
     assert.equal(await response.text(), 'asset');
   }
+
+  const redirect = await worker.fetch(new Request('https://example.com/memex/redirect'), env);
+  assert.equal(redirect.status, 302);
+  assert.equal(redirect.headers.get('Location'), 'https://example.com/memex/target');
 
   const missing = await worker.fetch(new Request('https://example.com/memex/missing'), env);
   assert.equal(missing.status, 404);
