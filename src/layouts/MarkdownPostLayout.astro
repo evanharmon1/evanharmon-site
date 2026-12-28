@@ -6,18 +6,19 @@ import Footer from '~/components/almanac/Footer.astro';
 import RuleOrn from '~/components/almanac/RuleOrn.astro';
 import Button from '~/components/almanac/Button.astro';
 import PostImage from '~/components/almanac/PostImage.astro';
-import { formatLongDate, tagHref } from '~/utils/blog';
+import { formatLongDate } from '~/utils/blog';
 import type { Post } from '~/utils/blog';
+import { tagHref } from '~/utils/tags';
 
 interface Props {
   post: Post;
   readingTime?: number;
 }
 const { post, readingTime } = Astro.props;
-const { title, excerpt, publishDate, category, tags = [], image } = post.data;
+const { title, excerpt, publishDate, category, tags = [], image, metadata } = post.data;
 ---
 
-<Layout title={title} description={excerpt}>
+<Layout title={title} description={excerpt} canonical={metadata?.canonical} robots={metadata?.robots}>
   <Header />
   <main class="wrap post">
     <a class="back" href="/blog">← Blog</a>
