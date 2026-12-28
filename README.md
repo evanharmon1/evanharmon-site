@@ -115,8 +115,8 @@ override.
 
 ## Documentation
 
-- [docs/README.md](./docs/README.md) — documentation map
-- [docs/architecture/README.md](./docs/architecture/README.md) — architecture
+- [docs/index.md](./docs/index.md) — documentation map
+- [docs/architecture/index.md](./docs/architecture/index.md) — architecture
 - [DESIGN.md](./DESIGN.md) — design & UX intent
 
 ## License

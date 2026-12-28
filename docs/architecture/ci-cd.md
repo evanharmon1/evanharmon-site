@@ -487,8 +487,10 @@ release-please opens a rolling release PR from conventional commits; merging it
 cuts the tag, GitHub release, and CHANGELOG. Nothing auto-releases on a normal
 merge.
 
-TODO: document deployment targets/environments here once they exist; the deploy
-how-to lives at [../guides/deploying.md](../guides/deploying.md).
+Netlify serves evanharmon.com and publishes every merge to `main`. Cutting a
+release deploys the Cloudflare Worker `evanharmon-site`, which serves no public
+traffic yet (see the [deployment guide](../guides/deploying.md) for environments,
+deployment and rollback).
 
 ## Runners
 

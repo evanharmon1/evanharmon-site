@@ -18,9 +18,12 @@ run-name: >-
 # events created by GITHUB_TOKEN never trigger workflows.
 #
 # workflow_dispatch deploys the selected ref directly (release-please is
-# skipped). Two uses: the one-time bootstrap deploy that creates the Worker
-# before any release exists, and rollback — dispatch the workflow from the
-# previous release tag to redeploy it.
+# skipped). Use it once to create the Worker before any release exists.
+# To roll back, revert the bad change on main through a PR, then dispatch
+# from main. This deploys everything on main, including unreleased changes.
+# GitHub should refuse a release-tag dispatch because the production
+# environment accepts only protected branches. Both rollback routes are
+# untested. See docs/guides/deploying.md for details.
 
 on:
   push:

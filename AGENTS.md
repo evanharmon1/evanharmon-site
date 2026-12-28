@@ -883,15 +883,17 @@ credit, pays for it.
   token bridge. `src/lib/utils.ts` exports `cn()`. Config in `components.json`. Use these only for
   client-interactive islands; the site's own UI is Astro.
 - **`src/data/site.ts`** — site-wide content/links (`SITE`, `NAV`, `SOCIALS`, `PROJECTS`, `BIO`,
-  `REGISTER`). Edit copy here, not in components. Some links are off-site (`/memex`, `/now`) handled
-  by redirects in `netlify.toml`.
+  `REGISTER`). Edit copy here, not in components. `/memex` is the only off-site route.
+  `netlify.toml` proxies it to Obsidian Publish. `/now` is a page of the site
+  (`src/pages/now.astro`).
 
 ## Deployment
 
-Static site. `netlify.toml` (publish `dist`, `pnpm build`) defines redirects for
-`/memex/*` (→ Obsidian Publish) and `/now/*` (→ omg.lol). GitHub Actions in
-`.github/workflows/` run lint/security/template checks (`build.yml`),
+Static site. `netlify.toml` (publish `dist`, `pnpm build`) proxies `/memex/*` to
+Obsidian Publish. This is the only off-site route in `netlify.toml`. GitHub
+Actions in `.github/workflows/` run lint/security/template checks (`build.yml`),
 CodeQL, the devcontainer image build, and release-please (`release.yml`).
+See the [deployment guide](docs/guides/deploying.md) for details.
 
 ## Second-Model Review (Codex)
 
