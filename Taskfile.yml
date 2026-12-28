@@ -320,6 +320,7 @@ tasks:
       - task: validate:og
       - task: validate:responsive
       - task: validate:redirects
+      - task: validate:worker
       - task: validate:dates
       - task: validate:post-metadata
       - task: validate:links
@@ -348,6 +349,11 @@ tasks:
     desc: Validate the pre-redesign article redirects against the built site (dist/)
     cmds:
       - node scripts/validate-redirects.mjs
+
+  validate:worker:
+    desc: Validate the Memex Worker routing and proxy
+    cmds:
+      - node scripts/validate-worker.mjs
 
   validate:dates:
     desc: Validate post dates stay identical across UTC and America/Chicago builds
