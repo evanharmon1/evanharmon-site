@@ -16,8 +16,6 @@ tags:
   - anthropic
   - design-pattern
   - claude-code
-metadata:
-  canonical: https://evanharmon.com/kcte-claude-code-agentic-ai-design-patterns.md
 ---
 
 ## Intro

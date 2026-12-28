@@ -81,8 +81,6 @@ pnpm-debug.log*
 test-results/
 playwright-report/
 .playwright-cli/
-# implement-design verification sweep output (tests/brand-screenshots.spec.ts)
-screenshots/
 
 # Snyk local cache
 .dccache

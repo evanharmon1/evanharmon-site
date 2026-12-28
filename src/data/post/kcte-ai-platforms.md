@@ -11,8 +11,6 @@ tags:
   - kc
   - kcte
   - development
-metadata:
-  canonical: https://evanharmon.com/kcte-ai-platforms.md
 ---
 
 ## KC Tech Enthusiasts

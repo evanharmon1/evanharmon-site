@@ -9,6 +9,8 @@ export default defineConfig({
   testDir: './tests',
   testMatch: /(brand-screenshots|a11y|keyboard-nav|reflow)\.spec\.ts/,
   fullyParallel: true,
+  // tests/brand-screenshots.spec.ts writes captures into playwright-report/screenshots/;
+  // do not point an html reporter at playwright-report/, because it clears its output folder.
   reporter: [['list']],
   use: {
     baseURL: 'http://localhost:4321',
