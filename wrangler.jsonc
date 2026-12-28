@@ -1,6 +1,5 @@
-// Cloudflare Workers (static assets) configuration. The worker is assets-only
-// (no script): it serves the build output from dist/, including any _headers
-// and _redirects files copied from public/.
+// Cloudflare Worker serves /memex through its script and other requests from
+// dist/, including _headers and _redirects files copied from public/.
 //
 // Deploys run from GitHub Actions (deploy-preview.yml uploads preview
 // versions, release.yml runs `wrangler deploy` on releases). Manage custom
@@ -9,10 +8,13 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "evanharmon-site",
+  "main": "src/worker/index.ts",
   // Bump deliberately when adopting new runtime behavior.
   "compatibility_date": "2026-07-01",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/memex", "/memex/*"],
     "not_found_handling": "404-page",
   },
   // No workers.dev production URL (the site lives on its custom domain), but

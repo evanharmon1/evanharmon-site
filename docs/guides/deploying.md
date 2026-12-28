@@ -73,7 +73,10 @@ to check them against the build.
 
 Netlify proxies `/memex/*` to Obsidian Publish using
 [`netlify.toml`](../../netlify.toml). The Worker's `_redirects` file cannot
-proxy to another domain.
+proxy to another domain. The Worker script proxies `/memex` and `/memex/*`
+to Obsidian Publish. These requests count toward the Workers request limit.
+Other pages are served as static assets. Run `task validate:worker` to check
+the routing and proxy behavior offline.
 
 ## Configuration and secrets
 
@@ -95,8 +98,7 @@ See the [security guide](../architecture/security.md) for credential details.
 [Issue #34](https://github.com/evanharmon1/evanharmon-site/issues/34) is open
 and all cutover work is pending. The switch will move the public site to the
 Worker's custom domains, which are managed outside `wrangler.jsonc`. The
-Worker's release workflow will then deploy the live site. Before the switch,
-that issue must settle how the Worker will serve `/memex`.
+Worker's release workflow will then deploy the live site. Check the Memex
+route on a Worker preview before the switch.
 
-Update this guide and the README at cutover. The live rollback procedure and
-the Memex route will change then.
+Update this guide and the README at cutover. The live rollback procedure will change then.
