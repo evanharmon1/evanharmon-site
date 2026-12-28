@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Releases are cut manually with `task release:patch|minor|major` (never
 automatically on merge).
 
+## [0.4.0](https://github.com/evanharmon1/evanharmon-site/compare/v0.3.13...v0.4.0) (2026-12-28)
+
+
+### Features
+
+* **hosting:** serve /memex from the Cloudflare Worker ([#259](https://github.com/evanharmon1/evanharmon-site/issues/259)) ([a3774f9](https://github.com/evanharmon1/evanharmon-site/commit/a3774f9f6a919db1715e2dae571af4b2acd8f75a))
+
+
+### Bug Fixes
+
+* **blog:** give distinct tags distinct archive pages ([#252](https://github.com/evanharmon1/evanharmon-site/issues/252)) ([4ea24f5](https://github.com/evanharmon1/evanharmon-site/commit/4ea24f5dcb66857885519935800d05830826db40))
+* **blog:** redirect the four pre-redesign article URLs to /blog/ ([#242](https://github.com/evanharmon1/evanharmon-site/issues/242)) ([aa2c834](https://github.com/evanharmon1/evanharmon-site/commit/aa2c834789006f6dbb8cb5cc490ed2f649ea8753))
+* **blog:** show the same post dates in every build timezone ([#250](https://github.com/evanharmon1/evanharmon-site/issues/250)) ([54c7971](https://github.com/evanharmon1/evanharmon-site/commit/54c7971760661a587a973cf62a43f4aa63098d82))
+* **blog:** stop pages scrolling sideways on narrow phones ([#248](https://github.com/evanharmon1/evanharmon-site/issues/248)) ([ec1e77b](https://github.com/evanharmon1/evanharmon-site/commit/ec1e77bdb77e0649451c5bf5a07289f2eaa7dd0e))
+* **build:** declare the Node range the toolchain accepts ([#247](https://github.com/evanharmon1/evanharmon-site/issues/247)) ([2e4f446](https://github.com/evanharmon1/evanharmon-site/commit/2e4f4468ae8cedc25caa544828157586e5e52dcf))
+* **components:** expose the bio's first letter to screen readers ([#246](https://github.com/evanharmon1/evanharmon-site/issues/246)) ([f33abb6](https://github.com/evanharmon1/evanharmon-site/commit/f33abb65129e9d1bc2969d1b089c64a00bcdc3d6))
+* **components:** let Tab reach the compact menu's links ([#244](https://github.com/evanharmon1/evanharmon-site/issues/244)) ([0355123](https://github.com/evanharmon1/evanharmon-site/commit/0355123410ba57e6b2ff67aee9f4a51bb440e06f))
+* **content:** honor or reject post indexing and canonical overrides ([#255](https://github.com/evanharmon1/evanharmon-site/issues/255)) ([d7b07f0](https://github.com/evanharmon1/evanharmon-site/commit/d7b07f05f2f634a4ed11c690a1c6b5c9e4c51e50))
+* **deps:** clear the high parse5 and domutils advisories ([#236](https://github.com/evanharmon1/evanharmon-site/issues/236)) ([0fb8ab7](https://github.com/evanharmon1/evanharmon-site/commit/0fb8ab778d3a408173a9f04bdad89a1ff0616e9a))
+* **now:** show the engraving caption to keyboard users ([#249](https://github.com/evanharmon1/evanharmon-site/issues/249)) ([b71eacd](https://github.com/evanharmon1/evanharmon-site/commit/b71eacdac6beb0c13d93f55957614262ff3bdcbe))
+* **styles:** raise muted text contrast to AA in Parchment ([#245](https://github.com/evanharmon1/evanharmon-site/issues/245)) ([1d151c4](https://github.com/evanharmon1/evanharmon-site/commit/1d151c473be170d5550bd73be5e8a1206c1ce973))
+* sync harmon-devkit skills to v0.86.0 ([#251](https://github.com/evanharmon1/evanharmon-site/issues/251)) ([76adb79](https://github.com/evanharmon1/evanharmon-site/commit/76adb79611c1728e518501e40674e1aa4d5aa35b))
+
 ## [0.3.13](https://github.com/evanharmon1/evanharmon-site/compare/v0.3.12...v0.3.13) (2026-12-20)
 
 
