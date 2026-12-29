@@ -13,8 +13,8 @@ which secrets and capabilities they allow.
 The bot profile intentionally omits `TS_AUTHKEY` from its allow-list so a tailnet
 key never reaches an agent container.
 
-**Codex follows the same split.** Both profiles default to `gpt-6.1-sol` with
-medium reasoning and a 64 KiB project-instruction budget. The **dev** profile
+**Codex follows the same split.** Both profiles default to `gpt-6.2-sol` with
+medium reasoning and a 128 KiB project-instruction budget. The **dev** profile
 uses `workspace-write`, `on-request`, and Auto-review: the sandbox defines the
 writable boundary, while eligible exits from it are reviewed automatically.
 The **bot** changes the managed config to `danger-full-access` plus `never`, so
@@ -1269,6 +1269,28 @@ URLs, and ssh URLs also work). They are:
 Both are safe to re-run: an already-cloned sibling is **never clobbered** —
 clone skips it, and start runs `git fetch` only (never pull / merge / checkout),
 so uncommitted work, local commits, and the checked-out branch stay put.
+Automatic refresh requires one configured URL for `origin`. An explicit URL
+or absolute path must match that URL exactly, including any `.git` suffix.
+The `owner/repo` shorthand matches the configured repository identity.
+Even for shorthand, a relative `origin` requires manual refresh because it
+can point to a different repository after a move. Automatic refresh also
+skips all siblings when Git repository paths such as `GIT_DIR`,
+`GIT_COMMON_DIR` or `GIT_WORK_TREE` are set in the environment.
+Automatic refresh accepts absolute paths, local `file:///` and
+`file://localhost/` URLs, HTTP(S), Git, SSH and ordinary SCP-style origins.
+Fetch manually for other transports, custom remote helpers (including
+`remote.origin.vcs`), relative paths and bare aliases. If Git rewrites the
+configured origin URL, fetch manually even when only the transport changes.
+This prevents a rewrite from redirecting a pruning fetch to a namesake on
+another host. Automatic refresh skips nonempty legacy Git `remotes` or
+`branches` directories because their mappings can overlap origin's refs.
+Every configured remote must have exactly one ordinary mapping,
+`+refs/heads/*:refs/remotes/<remote>/*`, and no other remote may overlap origin's
+tracking namespace (for example, `origin/fork`). Missing, multiple, negative,
+mirror, single-branch, or custom mappings cause a warning and skip the sibling
+before fetching. These checkouts, and entries that match only a non-origin
+remote or a different explicit URL spelling, require a manual fetch. Their Git
+configuration and local state are left unchanged.
 Overlapping runs are safe: each repo is cloned into its own private temporary
 directory and moved into place atomically on success, so only one run can
 publish and a failed or interrupted clone never deletes a user's existing
@@ -1276,25 +1298,39 @@ checkout.
 When a sibling does not appear after a start or a scope refresh, read the logs:
 `$HOME/.related-repos-bootstrap.log` holds the clone job (from container start
 and from `task setup:gh-scopes`) and `$HOME/.related-repos-fetch.log` the fetch job.
+A newly generated repository lists `evanharmon1/harmon-init` (its template
+source) and `evanharmon1/harmon-devkit` (the source of its shared skills) by
+default; delete either line if you do not need it, but keep the file, because
+the next `copier update` creates a deleted file again.
 The list is preserved across `copier update` (an empty list is a no-op).
 
-To let Claude read and search the cloned siblings, add them to
-`.claude/settings.json` in **two** places — `permissions.additionalDirectories`
-(Claude's own Read/Grep/Glob tools) and `sandbox.filesystem.allowRead` (the Bash
-sandbox):
+To give the coding agents access to the cloned siblings, run
+`task sync:agent-access` after changing the list and commit the result. For each
+listed repository it adds what is missing to:
 
-```json
-{
-  "permissions": {
-    "additionalDirectories": ["../sibling-repo"]
-  },
-  "sandbox": {
-    "filesystem": {
-      "allowRead": ["../sibling-repo"]
-    }
-  }
-}
-```
+| Agent       | File                              | Setting                                       |
+| ----------- | --------------------------------- | --------------------------------------------- |
+| Claude Code | `.claude/settings.json`           | `permissions.additionalDirectories`           |
+| Gemini CLI  | `.gemini/settings.json`           | `context.includeDirectories`                  |
+| Codex CLI   | the project's Codex `config.toml` | `writable_roots` in `sandbox_workspace_write` |
+
+Each gets three relative paths: the sibling clone seen from the main checkout
+(`../<name>`), from a `.worktrees/<lane>` worktree (`../../../<name>`), and from
+a worktree of a project nested two folders below the folder that holds the clone
+(`../../../../../<name>`). Codex resolves its paths from the folder that holds
+its `config.toml`, so each of them has one more `../`. Claude Code needs no
+`sandbox` entry: an additional directory is also writable from its Bash sandbox.
+
+Access goes by folder name. A folder at any of those three places that has a
+listed repository's name gets it, whatever repository it holds.
+
+This gives agents **write** access to those clones, so review the diff like any
+other permission change. The task only adds entries: when you drop a repository
+from the list, remove its entries by hand. Claude Code agents are not allowed to
+edit `.claude/settings.json`, so a person runs the task. Generating a repository
+runs it once for the default list. `copier update` never runs it, so in an
+existing repository run it once after the update that brings the task, then
+review the diff and commit it.
 
 ## See also
 
