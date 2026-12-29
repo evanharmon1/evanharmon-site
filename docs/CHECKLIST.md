@@ -417,9 +417,10 @@ UI-only) only seed new repos.
 pure addition), re-run `task setup:github-labels` to provision the new
 labels here — it is additive and never deletes, so existing labels and
 the issues they sit on are untouched — then classify open issues with the
-added families. A RENAMED family (like `method:*` → `strategy:*` above)
-is not a pure addition — provision the new destinations first, then
-migrate the old associations before retiring their labels.
+added families. A RENAMED label is not a pure addition — rename it in
+place first; where both names already exist, migrate the old associations
+before retiring the old label. Where an entry here gives its own steps, as
+for `method:*` → `strategy:*` above, follow those.
 
 - [ ] **[human-only]** Probe: Read the repository label list and its issue usage before considering retirement. Write: none. <!-- reconcile-id: template-inspect-live-label-drift-before-reti-047 --> **Inspect live label drift before retiring anything** — keep
       the default setup path additive, then run
@@ -565,8 +566,12 @@ exit alone; this is a guarded best-effort operation at that API boundary.
       blocks dependency build scripts by default). The `overrides` security-floor
       block is template-owned and arrives via `copier update`; every floor is
       scoped to the line it floors (`pkg@<major>` bounded below the next major,
-      or `pkg@0.<minor>` bounded below the next minor for 0.x); the block never
-      crosses a major. For 0.x, selectors cover only the fixture graph's tested
+      or `pkg@0.<minor>` bounded below the next minor for 0.x). No entry
+      crosses a major, except a parent-scoped one
+      (`parent@<major>>pkg@<major>`), which may move that parent's own
+      dependency to the next major when no release in the current major fixes
+      the advisory, with a comment saying why and when to remove it. For 0.x,
+      selectors cover only the fixture graph's tested
       minors and bounds stop below the next minor of the moved version. A 0.x
       minor is moved only where upstream published no in-minor patch and the
       entry says so; the fixture toolchain builds with the moved versions. Other
@@ -629,9 +634,8 @@ exit alone; this is a guarded best-effort operation at that API boundary.
       banner, forms). `task test:a11y` skips until that config exists; once it
       does, the non-blocking `a11y` CI job runs automatically.
 - [ ] **[human-only]** Probe: Read the a11y workflow and branch ruleset required checks. Write: none. <!-- reconcile-id: template-once-real-routes-exist-and-pass-axe-066 --> Once real routes exist and pass axe, promote the `a11y` CI job to a
-      required check: add `a11y` to `verify.needs` + a `check a11y` line in
-      `.github/workflows/build.yml`, and add it to the ruleset's
-      `required_status_checks`.
+      required check: follow the steps in that job's comment in
+      `.github/workflows/build.yml`.
 
 ## 4. Secrets & environment
 

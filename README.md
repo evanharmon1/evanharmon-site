@@ -101,7 +101,7 @@ same `task` targets as local hooks.
 | `codeql.yml` | CodeQL SAST: automatic and free for public repos; private/internal repos require GitHub Code Security + `FULL_SECURITY_SCAN=true` |
 | `snyk-scheduled.yml` | Optional weekly Snyk SAST/SCA second opinion; advisory and never a required PR check |
 | `devcontainer-build.yml` | Prebuilds devcontainer images to GHCR on merge to main |
-| `claude-plan/implement/review.yml` | Mention-only: an `@claude` mention naming `plan`/`implement`/`review` from an authorized sender; each run holds `claim:claude` |
+| `claude-plan/implement/review.yml` | Mention-only: an `@claude` mention naming `plan`/`implement`/`review` from an authorized sender; each run holds `claim:claude`, except a review of a target that is already claimed |
 | `release.yml` | release-please maintains a release PR. Merging it cuts the release and deploys the Cloudflare Worker. |
 | `deploy-preview.yml` | Uploads Cloudflare Worker previews for eligible PRs and posts the URLs in a PR comment. |
 
