@@ -21,11 +21,14 @@ import { PROJECTS } from '~/data/site';
         {PROJECTS.map((p, i) => <a
           class="entry reveal"
           href={p.href}
-          aria-labelledby={`work-${p.engraving.file}`}
-          aria-describedby={`work-${p.engraving.file}-description`}
           target={p.href.startsWith('http') ? '_blank' : undefined}
           rel={p.href.startsWith('http') ? 'noopener' : undefined}
         >
+          <div class="project-copy">
+            <h3 class="display">{p.title}</h3>
+            <p>{p.description}</p>
+            <div class="tag label">{p.kind}</div>
+          </div>
           <div class="no">
             {i + 1}
             <img
@@ -38,11 +41,6 @@ import { PROJECTS } from '~/data/site';
               decoding="async"
             />
           </div>
-          <div>
-            <h3 class="display" id={`work-${p.engraving.file}`}>{p.title}</h3>
-            <p id={`work-${p.engraving.file}-description`}>{p.description}</p>
-            <div class="tag label">{p.kind}</div>
-          </div>
           {p.href.startsWith('http') && <ExternalSeal />}
         </a>)}
       </div>
@@ -52,6 +50,12 @@ import { PROJECTS } from '~/data/site';
 </section>
 
 <style>
+  .project-copy {
+    grid-area: 1 / 2;
+  }
+  .no {
+    grid-area: 1 / 1;
+  }
   .project-engraving-filter {
     position: absolute;
   }

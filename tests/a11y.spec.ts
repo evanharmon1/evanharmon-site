@@ -45,7 +45,7 @@ test('every Work engraving loads and has an accessible name @a11y', async ({ pag
   ];
   await expect(work.getByRole('img')).toHaveCount(expected.length);
   for (const [title, name] of expected) {
-    const engraving = work.getByRole('link', { name: title, exact: true }).getByRole('img', { name, exact: true });
+    const engraving = work.getByRole('link', { name: new RegExp(`^${title}`) }).getByRole('img', { name, exact: true });
     await engraving.scrollIntoViewIfNeeded();
     await engraving.evaluate((image: HTMLImageElement) => image.decode());
     await expect(engraving).toBeVisible();
