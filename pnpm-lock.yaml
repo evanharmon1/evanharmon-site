@@ -26,7 +26,7 @@ overrides:
   smol-toml@1: '>=1.7.1 <2'
   svgo@4: '>=4.1.0 <5'
   undici@7: '>=7.30.1 <8'
-  undici@8: '>=8.12.2 <9'
+  undici@8: '>=8.14.1 <9'
   ws@8: '>=8.23.0 <9'
   svgo@4>css-select@6: '>=7.0.0 <8'
   domutils@4: '>=4.1.0 <5'
@@ -3058,8 +3058,8 @@ packages:
   undici-types@7.16.0:
     resolution: {integrity: sha512-Zz+aZWSj8LE6zoxD+xrjh4VfkIG8Ya6LvYkZqtUQGJPZjYl53ypCaUwWqo7eI0x66KBGeRo+mlBEkMSeSZ38Nw==}
 
-  undici@8.12.3:
-    resolution: {integrity: sha512-+fdndUTwBP86cVjihTp21hZHo7d6oj1c/47XPA3lL8mM0XHs+C4EkcjmgRsFnFk2f/UONGDy9ItBItmXsLOQHw==}
+  undici@8.14.1:
+    resolution: {integrity: sha512-mZ8eZekRw1Cv94xAigmXNwZJqvLz8VSt4w61TYkf61twqjTMog818vNzOIbnnuUeyWE5VrKQHG3607WVwRHEGQ==}
     engines: {node: '>=22.19.0'}
 
   unenv@2.0.0-rc.24:
@@ -3900,7 +3900,7 @@ snapshots:
       '@cspotcode/source-map-support': 0.8.1
       chalk: 5.3.0
       dotenv: 16.3.1
-      undici: 8.12.3
+      undici: 8.14.1
 
   '@cspotcode/source-map-support@0.8.1':
     dependencies:
@@ -6147,7 +6147,7 @@ snapshots:
       '@cspotcode/source-map-support': 0.8.1
       '@types/ws': 8.5.10
       sharp: 0.35.6(@types/node@24.12.4)
-      undici: 8.12.3
+      undici: 8.14.1
       workerd: 1.20261217.1
       ws: 8.23.4
       youch: 4.1.0-beta.10
@@ -6726,7 +6726,7 @@ snapshots:
 
   undici-types@7.16.0: {}
 
-  undici@8.12.3: {}
+  undici@8.14.1: {}
 
   unenv@2.0.0-rc.24:
     dependencies:
@@ -6746,7 +6746,7 @@ snapshots:
     dependencies:
       css-tree: 3.2.1
       fnv1a-64: 0.1.2
-      undici: 8.12.3
+      undici: 8.14.1
 
   unist-util-is@6.0.1:
     dependencies:
@@ -6983,7 +6983,7 @@ snapshots:
       esbuild: 0.28.2
       miniflare: 5.20261217.1(@types/node@24.12.4)
       path-to-regexp: 6.3.0
-      undici: 8.12.3
+      undici: 8.14.1
       unenv: 2.0.0-rc.24
       workerd: 1.20261217.1
     optionalDependencies:

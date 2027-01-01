@@ -81,7 +81,8 @@ overrides:
   # undici@7: GHSA-4cwx-7wf7-3272, GHSA-rfgv-xxqx-mfg5, GHSA-w293-vg96-wgc3, GHSA-xjj6-f33q-929c.
   undici@7: '>=7.30.1 <8'
   # undici@8: GHSA-rfgv-xxqx-mfg5, GHSA-w293-vg96-wgc3, GHSA-vp8m-p9jh-q5pm, GHSA-4cwx-7wf7-3272, GHSA-xjj6-f33q-929c.
-  undici@8: '>=8.12.2 <9'
+  # Scheduled Snyk findings include CVE-2026-133890 (issue #264).
+  undici@8: '>=8.14.1 <9'
   # ws@8: GHSA-37g9-w4hg-h9qr.
   ws@8: '>=8.23.0 <9'
   # Crosses a major, unlike the floors above: domutils 3 has no patched release,

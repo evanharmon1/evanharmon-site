@@ -34,23 +34,22 @@ export type Project = { title: string; kind: string; href: string; description: 
 
 export const PROJECTS: Project[] = [
   {
-    title: 'Sommer Lawn & Landscape',
-    kind: 'Lawn Care Company',
-    href: 'https://sommerlawn.com',
-    description: 'A full service lawn and landscape company founded by my son Cayden.',
-  },
-  {
     title: 'Ponderous Development',
     kind: 'Software Company',
     href: 'https://ponderous.dev',
     description: 'A software company focused on serving small businesses in the home services industry.',
   },
   {
-    title: 'Memex',
-    kind: 'Digital Garden',
-    href: 'https://evanharmon.com/memex',
-    description:
-      'I use the Obsidian markdown app for my day-to-day notes as a PKM/zettelkasten and share them here as a so-called ‘digital garden’.',
+    title: 'Lawnomator',
+    kind: 'Lawn Care Software',
+    href: 'https://lawnomator.com',
+    description: 'A field ledger for lawn care crews, keeping quotes, mowing schedules, and invoices in good order.',
+  },
+  {
+    title: 'Sommer Lawn & Landscape',
+    kind: 'Lawn Care Company',
+    href: 'https://sommerlawn.com',
+    description: 'A full service lawn and landscape company founded by my son Cayden.',
   },
   {
     title: 'KC Tech Enthusiasts',
@@ -60,18 +59,18 @@ export const PROJECTS: Project[] = [
       'A friendly, casual meetup connecting tech enthusiasts, developers, designers, innovators, and curious minds.',
   },
   {
-    title: 'Harmon Init',
-    kind: 'Template · CI/CD',
-    href: 'https://github.com/evanharmon1/harmon-init',
+    title: 'GitHub',
+    kind: 'Developer Tooling',
+    href: 'https://github.com/evanharmon1',
     description:
-      'New project template to help bootstrap and streamline projects with pre-configured CI/CD, security tests, lefthook, linting, docs, task runner, etc.',
+      'My workshop for harmon-init, a project starter, and the rest of the harmon-platform tools I use to build and maintain software.',
   },
   {
-    title: 'Harmon Ops',
-    kind: 'Infrastructure · Homelab',
-    href: 'https://github.com/evanharmon1/harmon-ops',
+    title: 'Memex',
+    kind: 'Digital Garden',
+    href: 'https://evanharmon.com/memex',
     description:
-      'Various scripts, dotfiles, automation, DevOps, and IaC for my developer environment and homelab infrastructure.',
+      'I use the Obsidian markdown app for my day-to-day notes as a PKM/zettelkasten and share them here as a so-called ‘digital garden’.',
   },
 ];
 
