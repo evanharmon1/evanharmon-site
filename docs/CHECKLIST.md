@@ -79,7 +79,7 @@ the compatibility reason in the rule's `description`.
 
 ## 2. GitHub repo settings
 
-- [ ] **[human-only]** Probe: Read repository plan and draft pull request availability in GitHub settings. Write: none. <!-- reconcile-id: template-confirm-draft-pull-requests-are-avai-008 --> **Confirm draft pull requests are available on this repo** — every agent
+- [x] **[human-only]** Probe: Read repository plan and draft pull request availability in GitHub settings. Write: none. <!-- reconcile-id: template-confirm-draft-pull-requests-are-avai-008 --> **Confirm draft pull requests are available on this repo** — every agent
       PR opens as a draft and is promoted only by the readiness gate (AGENTS.md,
       "Dev Loop"). GitHub restricts draft PRs on **private** repositories to its
       paid plans, so on a private free-plan repo `gh pr create --draft` fails

@@ -166,4 +166,5 @@ from the diff alone. Keep each one to a single sentence a reviewer can check,
 and name the gate that enforces it where one exists; a reviewer treats a
 violation here as at least a P1.
 
-- _None recorded yet. Add this repository's own invariants here._
+- Keep Astro output static and verify the generated site with `task build` and `task validate`.
+- Use the semantic tokens in `src/styles/globals.css` in utilities and scoped CSS, respecting the [fixed-colour exceptions in `DESIGN.md`](../DESIGN.md#23-foil--fixed-colours) and running `task lint:design` to check Tailwind colour utilities and token contrast.
