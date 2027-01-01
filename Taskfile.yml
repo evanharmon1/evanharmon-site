@@ -113,6 +113,7 @@ tasks:
       - task: test:agent-skill-links
       - task: test:astro-compress-parity
       - task: test:tag-slugs
+      - task: test:markdown-rendering
       - task: test:agent-registry
       - task: test:result-schemas
       - task: test:skills-template-compatibility
@@ -399,6 +400,11 @@ tasks:
     desc: Unit-test tag slugging, encoding, and collision detection
     cmds:
       - node --test scripts/test-tag-slugs.mjs
+
+  test:markdown-rendering:
+    desc: Verify Astro preserves trailing text after raw HTML blocks in Markdown
+    cmds:
+      - node --test tests/markdown-rendering.test.mjs
 
   test:render-parity:
     # Builds the merge-base AND HEAD (two full Astro builds), so this is
