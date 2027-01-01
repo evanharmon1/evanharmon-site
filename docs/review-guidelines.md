@@ -166,4 +166,5 @@ from the diff alone. Keep each one to a single sentence a reviewer can check,
 and name the gate that enforces it where one exists; a reviewer treats a
 violation here as at least a P1.
 
-- _None recorded yet. Add this repository's own invariants here._
+- Keep Astro output static and verify the generated site with `task build` and `task validate`.
+- Style both Almanac palettes with the semantic tokens in `src/styles/globals.css`, using the Almanac or shadcn role utilities instead of off-palette Tailwind colours (`task lint:design`).
