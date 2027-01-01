@@ -15,6 +15,13 @@ TypeScript, and standardized with
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![Copier](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/copier-org/copier/master/img/badge/badge-grayscale-inverted-border-orange.json)](https://github.com/copier-org/copier)
 
+## Requirements
+
+Python 3 must be available as `python3` on `PATH` for the
+[Git merge guard hook](.claude/hooks/git-merge-guard.py) to run.
+Use Python 3.11 or later for local verification, which uses `tomllib` to
+check TOML files.
+
 ```bash
 task bootstrap   # one-time machine setup (Homebrew + Node + pnpm)
 task install     # Brewfile deps + pnpm install + lefthook git hooks
