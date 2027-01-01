@@ -32,16 +32,24 @@ test('homepage has no detectable accessibility violations @a11y', async ({ page 
   expect(results.violations).toEqual([]);
 });
 
-test('every Work engraving has an accessible name @a11y', async ({ page }) => {
+test('every Work engraving loads and has an accessible name @a11y', async ({ page }) => {
   await page.goto('/');
-  const engravings = page.locator('#projects').getByRole('img');
-  await expect(engravings).toHaveCount(6);
-  await expect(engravings.nth(0)).toHaveAccessibleName('A vise mounted on a workbench');
-  await expect(engravings.nth(1)).toHaveAccessibleName('A hand-pushed reel mower');
-  await expect(engravings.nth(2)).toHaveAccessibleName('A clipped tree and garden spade');
-  await expect(engravings.nth(3)).toHaveAccessibleName('The Kansas City skyline');
-  await expect(engravings.nth(4)).toHaveAccessibleName('A branching Git commit graph');
-  await expect(engravings.nth(5)).toHaveAccessibleName('An open card catalogue drawer');
+  const work = page.locator('#projects');
+  const expected = [
+    ['Ponderous Development', 'A vise mounted on a workbench'],
+    ['Lawnomator', 'A hand-pushed reel mower'],
+    ['Sommer Lawn & Landscape', 'A clipped tree and garden spade'],
+    ['KC Tech Enthusiasts', 'The Kansas City skyline'],
+    ['GitHub', 'A branching Git commit graph'],
+    ['Memex', 'An open card catalogue drawer'],
+  ];
+  await expect(work.getByRole('img')).toHaveCount(expected.length);
+  for (const [title, name] of expected) {
+    const engraving = work.getByRole('link', { name: title, exact: true }).getByRole('img', { name, exact: true });
+    await engraving.scrollIntoViewIfNeeded();
+    await engraving.evaluate((image: HTMLImageElement) => image.decode());
+    await expect(engraving).toBeVisible();
+  }
 });
 
 // Untagged on purpose: `task test:e2e` skips @a11y specs, and only that task gates.

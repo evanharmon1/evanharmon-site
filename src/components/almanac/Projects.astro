@@ -8,6 +8,12 @@ import { PROJECTS } from '~/data/site';
 ---
 
 <section class="section section--tint" id="projects">
+  <svg class="project-engraving-filter" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="work-engraving-ink" color-interpolation-filters="sRGB">
+      <feFlood class="project-engraving-ink" result="ink"></feFlood>
+      <feComposite in="ink" in2="SourceAlpha" operator="in"></feComposite>
+    </filter>
+  </svg>
   <div class="wrap sec-grid">
     <SectionAside no="No. 2" title="Work" />
     <div class="sec-body">
@@ -15,21 +21,26 @@ import { PROJECTS } from '~/data/site';
         {PROJECTS.map((p, i) => <a
           class="entry reveal"
           href={p.href}
+          aria-labelledby={`work-${p.engraving.file}`}
+          aria-describedby={`work-${p.engraving.file}-description`}
           target={p.href.startsWith('http') ? '_blank' : undefined}
           rel={p.href.startsWith('http') ? 'noopener' : undefined}
         >
           <div class="no">
             {i + 1}
-            <span
+            <img
               class="project-engraving"
-              role="img"
-              aria-label={p.engraving.label}
-              style={{ '--engraving': `url(/images/work/${p.engraving.file}.webp)` }}
-            ></span>
+              src={`/images/work/${p.engraving.file}.webp`}
+              alt={p.engraving.label}
+              width="44"
+              height="44"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
           <div>
-            <h3 class="display">{p.title}</h3>
-            <p>{p.description}</p>
+            <h3 class="display" id={`work-${p.engraving.file}`}>{p.title}</h3>
+            <p id={`work-${p.engraving.file}-description`}>{p.description}</p>
             <div class="tag label">{p.kind}</div>
           </div>
           {p.href.startsWith('http') && <ExternalSeal />}
@@ -41,12 +52,20 @@ import { PROJECTS } from '~/data/site';
 </section>
 
 <style>
+  .project-engraving-filter {
+    position: absolute;
+  }
+  .project-engraving-ink {
+    flood-color: var(--color-accent);
+  }
   .project-engraving {
     display: block;
-    width: 44px;
-    height: 44px;
     margin-top: 9px;
-    background-color: currentColor;
-    mask: var(--engraving) center / contain no-repeat;
+    filter: url(#work-engraving-ink);
+  }
+  @media (forced-colors: active) {
+    .project-engraving-ink {
+      flood-color: CanvasText;
+    }
   }
 </style>
