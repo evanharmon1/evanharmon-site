@@ -19,6 +19,8 @@ TypeScript, and standardized with
 
 Python 3 must be available as `python3` on `PATH` for the
 [Git merge guard hook](.claude/hooks/git-merge-guard.py) to run.
+Use Python 3.11 or later for local verification, which uses `tomllib` to
+check TOML files.
 
 ```bash
 task bootstrap   # one-time machine setup (Homebrew + Node + pnpm)
