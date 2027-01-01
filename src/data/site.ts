@@ -30,7 +30,13 @@ export const SOCIALS: { name: SocialName; href: string }[] = [
   { name: 'Memex', href: 'https://www.evanharmon.com/memex' },
 ];
 
-export type Project = { title: string; kind: string; href: string; description: string };
+export type Project = {
+  title: string;
+  kind: string;
+  href: string;
+  description: string;
+  engraving: { file: string; label: string };
+};
 
 export const PROJECTS: Project[] = [
   {
@@ -38,18 +44,21 @@ export const PROJECTS: Project[] = [
     kind: 'Software Company',
     href: 'https://ponderous.dev',
     description: 'A software company focused on serving small businesses in the home services industry.',
+    engraving: { file: 'bench-vise', label: 'A vise mounted on a workbench' },
   },
   {
     title: 'Lawnomator',
     kind: 'Lawn Care Software',
     href: 'https://lawnomator.com',
     description: 'A field ledger for lawn care crews, keeping quotes, mowing schedules, and invoices in good order.',
+    engraving: { file: 'reel-mower', label: 'A hand-pushed reel mower' },
   },
   {
     title: 'Sommer Lawn & Landscape',
     kind: 'Lawn Care Company',
     href: 'https://sommerlawn.com',
     description: 'A full service lawn and landscape company founded by my son Cayden.',
+    engraving: { file: 'tree-and-spade', label: 'A clipped tree and garden spade' },
   },
   {
     title: 'KC Tech Enthusiasts',
@@ -57,6 +66,7 @@ export const PROJECTS: Project[] = [
     href: 'https://kctechenthusiasts.com',
     description:
       'A friendly, casual meetup connecting tech enthusiasts, developers, designers, innovators, and curious minds.',
+    engraving: { file: 'kansas-city', label: 'The Kansas City skyline' },
   },
   {
     title: 'GitHub',
@@ -64,6 +74,7 @@ export const PROJECTS: Project[] = [
     href: 'https://github.com/evanharmon1',
     description:
       'My workshop for harmon-init, a project starter, and the rest of the harmon-platform tools I use to build and maintain software.',
+    engraving: { file: 'git-branch', label: 'A branching Git commit graph' },
   },
   {
     title: 'Memex',
@@ -71,6 +82,7 @@ export const PROJECTS: Project[] = [
     href: 'https://evanharmon.com/memex',
     description:
       'I use the Obsidian markdown app for my day-to-day notes as a PKM/zettelkasten and share them here as a so-called ‘digital garden’.',
+    engraving: { file: 'card-catalogue', label: 'An open card catalogue drawer' },
   },
 ];
 

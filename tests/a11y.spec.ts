@@ -32,6 +32,18 @@ test('homepage has no detectable accessibility violations @a11y', async ({ page 
   expect(results.violations).toEqual([]);
 });
 
+test('every Work engraving has an accessible name @a11y', async ({ page }) => {
+  await page.goto('/');
+  const engravings = page.locator('#projects').getByRole('img');
+  await expect(engravings).toHaveCount(6);
+  await expect(engravings.nth(0)).toHaveAccessibleName('A vise mounted on a workbench');
+  await expect(engravings.nth(1)).toHaveAccessibleName('A hand-pushed reel mower');
+  await expect(engravings.nth(2)).toHaveAccessibleName('A clipped tree and garden spade');
+  await expect(engravings.nth(3)).toHaveAccessibleName('The Kansas City skyline');
+  await expect(engravings.nth(4)).toHaveAccessibleName('A branching Git commit graph');
+  await expect(engravings.nth(5)).toHaveAccessibleName('An open card catalogue drawer');
+});
+
 // Untagged on purpose: `task test:e2e` skips @a11y specs, and only that task gates.
 // The bio's first letter is a separate element so it can be styled as a drop cap;
 // assistive technology must still read the whole first word.

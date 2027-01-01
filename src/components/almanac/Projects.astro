@@ -18,7 +18,15 @@ import { PROJECTS } from '~/data/site';
           target={p.href.startsWith('http') ? '_blank' : undefined}
           rel={p.href.startsWith('http') ? 'noopener' : undefined}
         >
-          <div class="no">{i + 1}</div>
+          <div class="no">
+            {i + 1}
+            <span
+              class="project-engraving"
+              role="img"
+              aria-label={p.engraving.label}
+              style={{ '--engraving': `url(/images/work/${p.engraving.file}.webp)` }}
+            ></span>
+          </div>
           <div>
             <h3 class="display">{p.title}</h3>
             <p>{p.description}</p>
@@ -31,3 +39,14 @@ import { PROJECTS } from '~/data/site';
   </div>
   <Flourish glyph="❖" />
 </section>
+
+<style>
+  .project-engraving {
+    display: block;
+    width: 44px;
+    height: 44px;
+    margin-top: 9px;
+    background-color: currentColor;
+    mask: var(--engraving) center / contain no-repeat;
+  }
+</style>
