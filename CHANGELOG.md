@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Releases are cut manually with `task release:patch|minor|major` (never
 automatically on merge).
 
+## [0.5.0](https://github.com/evanharmon1/evanharmon-site/compare/v0.4.1...v0.5.0) (2027-01-01)
+
+
+### Features
+
+* **content:** refresh homepage Work entries ([#266](https://github.com/evanharmon1/evanharmon-site/issues/266)) ([efbd900](https://github.com/evanharmon1/evanharmon-site/commit/efbd900aa04319d3d3d4d675835603267a12865c))
+
+
+### Bug Fixes
+
+* **deps:** raise Undici security floor to 8.14.1 ([#268](https://github.com/evanharmon1/evanharmon-site/issues/268)) ([3bc6ab1](https://github.com/evanharmon1/evanharmon-site/commit/3bc6ab15a880735986928bae94e522095a05b89e))
+
 ## [0.4.1](https://github.com/evanharmon1/evanharmon-site/compare/v0.4.0...v0.4.1) (2026-12-29)
 
 
