@@ -43,7 +43,7 @@ export const PROJECTS: Project[] = [
     title: 'Lawnomator',
     kind: 'Lawn Care Software',
     href: 'https://lawnomator.com',
-    description: 'A field ledger for lawn care crews, keeping quotes, mowing schedules, and invoices in good order.',
+    description: 'Software to help lawn care companies automate and streamline their entire business.',
   },
   {
     title: 'Sommer Lawn & Landscape',
@@ -56,14 +56,13 @@ export const PROJECTS: Project[] = [
     kind: 'Meetup · Community',
     href: 'https://kctechenthusiasts.com',
     description:
-      'A friendly, casual meetup connecting tech enthusiasts, developers, designers, innovators, and curious minds.',
+      'A friendly, casual meetup connecting tech enthusiasts, developers, designers, tinkerers, and curious minds.',
   },
   {
     title: 'GitHub',
     kind: 'Developer Tooling',
     href: 'https://github.com/evanharmon1',
-    description:
-      'My workshop for harmon-init, a project starter, and the rest of the harmon-platform tools I use to build and maintain software.',
+    description: 'My developer tooling that I have built to help create and maintain software.',
   },
   {
     title: 'Memex',
