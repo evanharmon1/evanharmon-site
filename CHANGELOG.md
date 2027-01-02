@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Releases are cut manually with `task release:patch|minor|major` (never
 automatically on merge).
 
+## [0.5.1](https://github.com/evanharmon1/evanharmon-site/compare/v0.5.0...v0.5.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* **content:** refine Work section descriptions ([#273](https://github.com/evanharmon1/evanharmon-site/issues/273)) ([2c76113](https://github.com/evanharmon1/evanharmon-site/commit/2c76113b9ab275ce224ac62840b5e0d0f958e09e))
+
 ## [0.5.0](https://github.com/evanharmon1/evanharmon-site/compare/v0.4.1...v0.5.0) (2027-01-01)
 
 
