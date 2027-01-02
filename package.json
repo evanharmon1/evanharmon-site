@@ -28,7 +28,7 @@
     "@astrojs/react": "^7.0.0",
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.3",
-    "@fontsource/cormorant-garamond": "^5.1.0",
+    "@fontsource/cormorant-garamond": "^6.0.0",
     "@fontsource/eb-garamond": "^5.1.0",
     "@fontsource/old-standard-tt": "^5.1.0",
     "@fontsource/playfair-display": "^5.1.0",
