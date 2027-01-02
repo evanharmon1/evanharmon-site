@@ -44,13 +44,17 @@ post-generation [docs/CHECKLIST.md](docs/CHECKLIST.md).
 
 ## Deployment
 
-Netlify serves evanharmon.com and publishes every merge to `main`. Edit
-[`netlify.toml`](./netlify.toml) for live build settings and the `/memex` proxy.
-The Cloudflare Worker is the planned replacement and serves no public site
-traffic. Its configuration is in [`wrangler.jsonc`](./wrangler.jsonc).
-[Issue #34](https://github.com/evanharmon1/evanharmon-site/issues/34) tracks
-the switch to the Worker.
-See the [deployment guide](./docs/guides/deploying.md) for details.
+The Cloudflare Worker `evanharmon-site` serves `https://evanharmon.com`
+(including the `/memex` proxy in [`src/worker/index.ts`](./src/worker/index.ts)),
+configured via [`wrangler.jsonc`](./wrangler.jsonc). Production deploys are
+release-first: merging the release-please PR cuts a release and deploys the
+Worker via [`release.yml`](./.github/workflows/release.yml). Custom domains,
+DNS, and zone redirects live in `harmonops/harmon-infra`
+(`terraform/cloudflare.tf`). [`netlify.toml`](./netlify.toml) stays temporarily
+as a fallback during the post-cutover window
+([issue #34](https://github.com/evanharmon1/evanharmon-site/issues/34)).
+See the [deployment guide](./docs/guides/deploying.md) for details and rollback
+steps.
 
 GitHub Actions in [`.github/workflows/`](./.github/workflows/) run build, lint, security, and
 CodeQL checks.

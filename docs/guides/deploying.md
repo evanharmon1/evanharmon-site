@@ -1,28 +1,32 @@
 # Deploying
 
-Netlify serves evanharmon.com today, including `/memex` and `/now`. The `www`
-host redirects to the apex. The `/now` route is an ordinary page of the site.
-These hosting facts were checked on 2026-12-27.
+The Cloudflare Worker `evanharmon-site` serves `https://evanharmon.com`,
+including `/memex` and `/now`. Cloudflare handles DNS, Always Use HTTPS, and
+the `301` redirect from `www.evanharmon.com` to `https://evanharmon.com`
+(preserving path and query). The `/now` route is an ordinary page of the site.
+These hosting facts were verified on 2027-01-01 after the cutover from Netlify
+([issue #34](https://github.com/evanharmon1/evanharmon-site/issues/34)).
 
-The Cloudflare Worker `evanharmon-site` is the prepared replacement. It is
-deployed and serves no public site traffic. It has no custom domain and
-`workers_dev` is false.
+Custom domains, DNS records, and zone redirect rules are managed in Terraform
+in `harmonops/harmon-infra` (`terraform/cloudflare.tf`). `wrangler.jsonc`
+deliberately declares no routes and sets `workers_dev: false`, so Worker
+deploys leave custom domains untouched.
 
 ## Environments
 
 | Host | Production | PR previews |
 | --- | --- | --- |
-| Netlify | Live site at evanharmon.com | One deploy preview per PR |
-| Cloudflare Worker | GitHub Environment `production` | GitHub Environment `preview` |
+| Cloudflare Worker (`evanharmon-site`) | Live site at `https://evanharmon.com` (GitHub Environment `production`) | Per-PR Worker preview URLs (GitHub Environment `preview`) |
+| Netlify (temporary fallback) | Retained unlinked for ~2 weeks post-cutover as an emergency fallback; retire and remove [`netlify.toml`](../../netlify.toml) afterward | Auto-deploys until retired |
 
 ## How to deploy
 
-Netlify builds with `pnpm build` and publishes `dist/` after every merge to
-`main`. A merge goes live without a release.
+Production deploys are **release-first** — normal merges to `main` do **not**
+go live automatically.
 
 Merging the release-please PR makes [`release.yml`](../../.github/workflows/release.yml)
-build the tagged commit and run `wrangler deploy`. A normal merge does not
-deploy the Worker.
+cut the tag/release, build the tagged commit, and run `wrangler deploy` against
+the live `evanharmon-site` Worker.
 
 [`deploy-preview.yml`](../../.github/workflows/deploy-preview.yml) uploads a
 Worker preview version for each eligible PR from this repository and posts the
@@ -38,67 +42,71 @@ See the [CI/CD guide](../architecture/ci-cd.md) for workflow details.
 
 ## Rollback
 
-### Live site (Netlify)
+### Live site (Cloudflare Worker)
 
-1. In the project's **Deploys** list, select **Lock to stop auto publishing**.
-2. Open an earlier successful deploy and select **Publish deploy**.
-3. Check that the site shows the restored version and that auto publishing is
-   still locked.
-4. Revert the bad change on `main` through a PR. Netlify still builds while
-   publishing is locked. When the revert deploy succeeds, select
-   **Publish deploy** on it, check the site, and then select
-   **Unlock to start auto publishing**.
+1. Revert the bad change on `main` through a PR.
+2. Either merge the resulting release-please PR, or go to **Actions** →
+   **Release Please** → **Run workflow** and select `main` for an immediate
+   deploy.
 
-Netlify deletes old deploys after its retention period, so you can only restore
-a deploy that still exists. These steps follow Netlify's documentation and have
-not been tried here.
+A manual dispatch from `main` deploys everything currently on `main`, including
+unreleased commits. Dispatch from `main` rather than a release tag because the
+`production` GitHub Environment accepts only protected branches.
 
-### Worker
+### Emergency fallback to Netlify (while still retained)
 
-Revert the bad change on `main` through a PR. Then go to
-**Actions** → **Release Please** → **Run workflow** and select `main`.
-A run from `main` deploys everything on that branch, including unreleased changes.
-Use `main` for the dispatch because the `production` GitHub Environment
-accepts only protected branches. GitHub should refuse a dispatch from a
-release tag. Both Worker rollback routes are untested.
+If the Worker itself is unusable during the ~2-week fallback window:
+
+1. In the Cloudflare dashboard for `evanharmon.com`, remove `evanharmon.com`
+   from the `evanharmon-site` Worker's custom domains.
+2. Add back DNS-only `A evanharmon.com -> 75.2.60.5` and
+   `CNAME www.evanharmon.com -> evanharmon.netlify.app`.
+3. Revert the switchover in `harmonops/harmon-infra` (`terraform/cloudflare.tf`)
+   before the next Terraform apply so state matches.
+
+Once the Netlify site is retired, remove this fallback section and
+[`netlify.toml`](../../netlify.toml).
 
 See the [runbooks](../runbooks/index.md) for operational procedures.
 
 ## Redirects and Memex
 
-Both hosts read [`public/_redirects`](../../public/_redirects) and
+The Worker reads [`public/_redirects`](../../public/_redirects) and
 [`public/_headers`](../../public/_headers) from `dist/`. The redirects file
-holds permanent redirects for older articles. Run `task validate:redirects`
+holds permanent `301` redirects for older articles. Run `task validate:redirects`
 to check them against the build.
 
-Netlify proxies `/memex/*` to Obsidian Publish using
-[`netlify.toml`](../../netlify.toml). The Worker's `_redirects` file cannot
-proxy to another domain. The Worker script proxies `/memex` and `/memex/*`
-to Obsidian Publish. These requests count toward the Workers request limit.
-Other pages are served as static assets. Run `task validate:worker` to check
-the routing and proxy behavior offline.
+The Worker's `_redirects` file cannot proxy to another domain, so
+[`src/worker/index.ts`](../../src/worker/index.ts) proxies `/memex` and
+`/memex/*` to Obsidian Publish (percent-encoding the nested URL so note names
+with `+` characters work). These requests count toward the Workers request
+limit; all other pages are served as static assets. Run `task validate:worker`
+to check the routing and proxy behavior offline.
 
 ## Configuration and secrets
 
-Edit [`netlify.toml`](../../netlify.toml) for Netlify's build settings,
-including `NODE_VERSION` and `PYTHON_VERSION`. Netlify needs no secret from
-this repository.
+Edit [`wrangler.jsonc`](../../wrangler.jsonc) for the Worker's build and asset
+routing settings. Edit `harmonops/harmon-infra` (`terraform/cloudflare.tf`) for
+custom domains, DNS records, Always Use HTTPS, DNSSEC, and subdomain redirects
+(`www.`, `blog.`, `memex.`, `projects.`).
 
-Edit [`wrangler.jsonc`](../../wrangler.jsonc) for the Worker. The Worker
-workflows use the `CLOUDFLARE_ACCOUNT_ID` Actions variable and the
+The Worker workflows use the `CLOUDFLARE_ACCOUNT_ID` Actions variable and the
 `CLOUDFLARE_API_TOKEN` repository secret. Use an Account API Token scoped
 only to **Account → Workers Scripts → Edit**, with a one-year TTL and a
 renewal reminder. To rotate it, use the token's **Roll** button and update
 the repository secret with `gh secret set CLOUDFLARE_API_TOKEN`.
 
+[`netlify.toml`](../../netlify.toml) remains in the repository temporarily
+while Netlify is kept as a fallback.
+
 See the [security guide](../architecture/security.md) for credential details.
 
-## Cutover
+## Post-cutover follow-ups
 
-[Issue #34](https://github.com/evanharmon1/evanharmon-site/issues/34) is open
-and all cutover work is pending. The switch will move the public site to the
-Worker's custom domains, which are managed outside `wrangler.jsonc`. The
-Worker's release workflow will then deploy the live site. Check the Memex
-route on a Worker preview before the switch.
+[Issue #34](https://github.com/evanharmon1/evanharmon-site/issues/34) tracks
+the remaining post-cutover tidy-up:
 
-Update this guide and the README at cutover. The live rollback procedure will change then.
+- Add Cloudflare's DS record at Namecheap once 48 hours have passed since the
+  nameserver cutover.
+- Retire the Netlify site and remove [`netlify.toml`](../../netlify.toml) after
+  ~2 weeks of clean production traffic on the Worker.
