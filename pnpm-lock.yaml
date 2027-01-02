@@ -58,8 +58,8 @@ importers:
         specifier: ^3.7.3
         version: 3.7.8
       '@fontsource/cormorant-garamond':
-        specifier: ^5.1.0
-        version: 5.3.1
+        specifier: ^6.0.0
+        version: 6.0.2
       '@fontsource/eb-garamond':
         specifier: ^5.1.0
         version: 5.3.1
@@ -876,8 +876,8 @@ packages:
     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  '@fontsource/cormorant-garamond@5.3.1':
-    resolution: {integrity: sha512-p4s1hwOL1LRi3yttsa53gytDm1PwcBI7ImJ5K/IRtLOxajZCCaQKLsNPE6VBs4e2YL3WkB6vEMon5ocHqPeO6w==}
+  '@fontsource/cormorant-garamond@6.0.2':
+    resolution: {integrity: sha512-z+hNc03PJWWP/XQq663NWtdOQn+toDbSsCsDbblaT4DojPBrMduYjX8JGeeMcswbmuuYrlFlllAYIufMKeo1cQ==}
 
   '@fontsource/eb-garamond@5.3.1':
     resolution: {integrity: sha512-rKimc2/mIGE1pYiEr9AlORAUh53rpw1xFcbE98BDNnFo8b8J6mofOwxO+fdtTxmCQEX2Kj6JI5vRCMAhLZjdog==}
@@ -4088,7 +4088,7 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
-  '@fontsource/cormorant-garamond@5.3.1': {}
+  '@fontsource/cormorant-garamond@6.0.2': {}
 
   '@fontsource/eb-garamond@5.3.1': {}
 
